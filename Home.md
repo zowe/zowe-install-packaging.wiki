@@ -9,3 +9,10 @@ Zowe is being extended to include problem determination scripts.
 https://github.com/zowe/zowe-install-packaging/issues/118
 
 ## Pre-req problems
+
+
+## Runtime problems
+
+LOCAL_HOST not mapped causing the explorer-server to be unable to locate z/OSMF.
+APF Authorized and Program bits not set successfully on the explorer-server/wlp/usr/Atlas/
+Unable to allocate the ports
