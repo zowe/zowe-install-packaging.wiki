@@ -16,6 +16,8 @@ In the install/scripts folder this script will check:
 https://github.com/zowe/zowe-install-packaging/issues/118 >
 <li>ZOWESVR PROC is in a JES PROCLIB </li>
 <li>Check APF authorized and program bits for ZLUX and Atlas </li>
+<p>
 If ZOWESVR is active then check; 
+<p>
 <li>Number of STEPS></li>
 <li>Ports allocated for each step match the ports defined in the static definitions</li>
