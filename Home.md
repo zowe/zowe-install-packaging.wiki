@@ -2,13 +2,23 @@
 This wiki is to capture the problems we find from Zowe users who are unable to successfully install and successfully start the Zowe server started task.  Anyone who encounters a problem with a Zowe environment should check whether it is something that's already known and if not add to the wiki.  This is to help us build more automated scripts into Zowe to troubleshoot as well as update the documentation.
 ## Problem Determination script
 Zowe is being extended to include problem determination scripts.  
-### Pre install (before creating a Zowe runtime)
-/install/zowe-pre-install.sh can be run before an install zowe-pre-install.sh to report whether the environment has enough pre-reqs, space, ... for Zowe to be successful. 
+### zowe-preinstall.sh
+In the install/scripts folder this script will check:
+CSF is up and running
+z/OS is V2R2 with PTF UI46658 or V2R3
+z/OS USS is enabled
+ICSF is configured and started
+Ports in the zowe-install.yaml file are available
+RACF or other SAF security settings are correct
+Enough free space exists in the target install folder specified in zowe-install.yaml
+
 ### Verify Zowe runtime
 /scripts/zowe-verify.sh can be run from inside a Zowe runtime and will report on the health of that instance, whether it's not started and can be started successfully, whether it's healthy and all of the endpoints are available, and well as the in-between states.
 https://github.com/zowe/zowe-install-packaging/issues/118
+ZOWESVR PROC is in a JES PROCLIB
 
-## Pre-req problems
+
+
 
 
 ## Runtime problems
