@@ -13,9 +13,14 @@ Enough free space exists in the target install folder specified in zowe-install.
 
 ### Verify Zowe runtime
 /scripts/zowe-verify.sh can be run from inside a Zowe runtime and will report on the health of that instance, whether it's not started and can be started successfully, whether it's healthy and all of the endpoints are available, and well as the in-between states.
-https://github.com/zowe/zowe-install-packaging/issues/118
+https://github.com/zowe/zowe-install-packaging/issues/118 >p>
 ZOWESVR PROC is in a JES PROCLIB <p>
-Check APF authorized and program bits for ZLUX and Atlas
+Check APF authorized and program bits for ZLUX and Atlas <p>
+If ZOWESVR is active then check; <p>
+<li>
+Number of STEPS
+Ports allocated for each step match the ports defined in the static definitions
+</li>
 
 ## Runtime problems
 
