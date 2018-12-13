@@ -2,7 +2,7 @@ Capture the problems/feedback/issues with the Zowe install experience
 
 1. Big animal items
 
-**Upgrade** How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.
+**Upgrade** How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
 **Logging** Curently logs are disparate.  Look at consolidating logs
 
 1. Backlog
