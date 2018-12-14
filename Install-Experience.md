@@ -5,6 +5,7 @@ Capture the problems/feedback/issues with the Zowe install experience
 - [Upgrade](#upgrade)
 - [Logging](#logging)
 - [Docs](#docs)
+- [Deployment Topology] (#deployment)
 
 ## Upgrade 
 **As is**: How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
@@ -53,6 +54,22 @@ We currently point users to Node.js doc for how to install Node and tell users i
 **Ideas**: 
 * For Node install, similar to what we're doing for z/OSMF Lite, document the high level procedures required for Zowe in Zowe doc. 
 * For system requirements or prerequsiste configuration, we need a more clear list or better organization of information. A consolidated checklist for example. 
+
+## Deployment
+Our current modular monolith deployment topology has repercussions for installation, upgrade, scale, clustering, and end-user security audit requirements.  Install is generally easier as a modular monolith, as well as passing a security audit (single new STC as opposed to one-per-server). However upgrade, scale, and clustering requires total service shutdown and cloning. We should consider alternate install/deployment with component subset analysis for High Availability/Sysplex-Aware installations. 
+
+One off-the-cuff possibility:
+  ZOWEAPIL (3 APIML Services in one STC)
+  ZOWEDKTP (Zowe Desktop STC)
+  ZOWEXPLR (All Zowe Explorer-Server servers)
+
+This allows us to scale out each STC separately. Zowe Desktop likely requires one installation per LPAR (unless HA cluster- but some system automation should allow recovery of address spaces). ZOWEAPIL can be run across LPARs for HA/load balancing (consider moving catalog UI to DKTP STC?). ZOWEXPLR can be run across LPARs for HA/load balance/system-specific reporting (like APIML, consider plugins in ZOWEDKTP and just REST servers in ZOWEXPLR).
+
+More from @MattHogstrom on scale/cluster into Sysplex environments:
+
+```
+So far we’ve been focusing on Zowe running in an LPAR or with a specific consumer … I’m thinking forward to how do we want to have people deploy Zowe in a Sysplex (or even across Sysplexes if that makes sense) … I included a two slide deck (very rough) on what I think is an LPAR deployment and then a Sysplex deployment.  The main difference is that I think ZSS will likely need to run one instance on every LPAR (to support CB running) and then the other Zowe isntances can call out to the other Sysplex ZSS instances as needed for routing … not sure about the APIML but would we want to run multiple instances (to support availbility on two or more LPARs in a plex) and how do we want to route requests (Sysplex Distributor?) … I figured I’d kick off this discussion in Core since it applies to all projects … thoughts ?
+```
 
 # 2. Backlog
 
