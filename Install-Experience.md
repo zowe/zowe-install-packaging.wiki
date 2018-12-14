@@ -64,9 +64,9 @@ One off-the-cuff possibility:
  - ZOWEXPLR (All Zowe Explorer-Server servers)
 
 This allows us to scale out each STC separately. 
--Zowe Desktop likely requires one installation per SYSPLEX (unless HA cluster- but some system automation should allow recovery of address spaces). 
--ZOWEAPIL can be run across LPARs for HA/load balancing (consider moving catalog UI to DKTP STC?). 
--ZOWEXPLR can be run across LPARs for HA/load balance/system-specific reporting (like APIML, consider plugins in ZOWEDKTP and just REST servers in ZOWEXPLR).
+- Zowe Desktop likely requires one installation per SYSPLEX (unless HA cluster- but some system automation should allow recovery of address spaces). 
+- ZOWEAPIL can be run across LPARs for HA/load balancing (consider moving catalog UI to DKTP STC?). 
+- ZOWEXPLR can be run across LPARs for HA/load balance/system-specific reporting (like APIML, consider plugins in ZOWEDKTP and just REST servers in ZOWEXPLR).
 
 More from @MattHogstrom on scale/cluster into Sysplex environments:
 
