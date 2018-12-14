@@ -12,7 +12,9 @@ Capture the problems/feedback/issues with the Zowe install experience
 ## Logging
 **As is**: Currently logs are disparate.  
 **Ideas**: Look at consolidating logs.
-<mrh> Recommended approach by the project needed.  Related to logging but a bit bigger picture.  My preference is that we divide install into several areas:  
+
+## Installation Directory Structure - To Be
+**$hog** Recommended approach by the project needed.  Related to logging but a bit bigger picture.  My preference is that we divide install into several areas:  
   
 ### Binaries
 Binaries are the artifacts from building Zowe from Source.  These are the Zowe artifacts and do not carry installation (site) specific information.  
