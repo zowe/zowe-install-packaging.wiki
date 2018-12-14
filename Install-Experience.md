@@ -68,7 +68,12 @@ This allows us to scale out each STC separately.
 - ZOWEAPIL can be run across LPARs for HA/load balancing (consider moving catalog UI to DKTP STC?). 
 - ZOWEXPLR can be run across LPARs for HA/load balance/system-specific reporting (like APIML, consider plugins in ZOWEDKTP and just REST servers in ZOWEXPLR).
 
-More from @MattHogstrom on scale/cluster into Sysplex environments:
+Open Questions:
+- ZSS Server Requirements (One-per-LPAR?)
+- Alternative deployments
+- User sentiment towards number of address spaces Zowe requires 
+
+More from @MattHogstrom on scale/cluster/ into Sysplex environments:
 
 > So far we’ve been focusing on Zowe running in an LPAR or with a specific consumer … I’m thinking forward to how do we want to have people deploy Zowe in a Sysplex (or even across Sysplexes if that makes sense) … I included a two slide deck (very rough) on what I think is an LPAR deployment and then a Sysplex deployment.  The main difference is that I think ZSS will likely need to run one instance on every LPAR (to support CB running) and then the other Zowe isntances can call out to the other Sysplex ZSS instances as needed for routing … not sure about the APIML but would we want to run multiple instances (to support availbility on two or more LPARs in a plex) and how do we want to route requests (Sysplex Distributor?) … I figured I’d kick off this discussion in Core since it applies to all projects … thoughts ?
 
