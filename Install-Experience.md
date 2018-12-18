@@ -6,6 +6,7 @@ Capture the problems/feedback/issues with the Zowe install experience
 - [Logging](#logging)
 - [Docs](#docs)
 - [Deployment Topology](#deployment)
+- [Configuration Settings](#configuration)
 
 ## Upgrade 
 **As is**: How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
@@ -31,6 +32,9 @@ This needs to be outside of the installation directory for binaries.  Persists a
 `/var/zowe/etc`  
 
 **$hog** preference is the latter as it is consistent with the approach by z/OSMF so its familiar to existing customers and supports a consolidated PoV.  Havent thought through security considerations.
+
+At install time settings in the .yaml file for ports and other details are sed injected into a number of configuration files used by various runtimes (zLUX, ZSS, APIML, explorers, ...).  Problem: if a user wants to update these post install they need knowledge of which file(s) to update, likewise if they want to query the values.
+Solution: Have a central configuration .json file that is dynamic/live/current, and the runtimes pick up their values from there.
 
 ### Logs
 A place where Zowe logs are placed outside of the install dir.  Prefer `/var/zowe/logs/...` where /... can be logs by application or some other structure.  Prefer to follow the log paradigm used by Linux for familiarity.
