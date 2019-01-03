@@ -7,7 +7,7 @@ Capture the problems/feedback/issues with the Zowe install experience
 - [Docs](#docs)
 - [Deployment Topology](#deployment)
 - [Configuration Settings](#configuration)
-- [Ports] (#ports)
+- [Ports](#ports)
 
 ## Upgrade 
 **As is**: How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
