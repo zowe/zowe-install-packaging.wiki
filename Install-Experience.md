@@ -7,6 +7,7 @@ Capture the problems/feedback/issues with the Zowe install experience
 - [Docs](#docs)
 - [Deployment Topology](#deployment)
 - [Configuration Settings](#configuration)
+- [Ports] (#ports)
 
 ## Upgrade 
 **As is**: How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
@@ -59,6 +60,15 @@ We currently point users to Node.js doc for how to install Node and tell users i
 * For Node install, similar to what we're doing for z/OSMF Lite, document the high level procedures required for Zowe in Zowe doc. 
 * For system requirements or prerequsiste configuration, we need a more clear list or better organization of information. A consolidated checklist for example. 
 
+## Ports
+
+Currently we have a lot of 
+serverPort=xxxx
+in the zowe-install.yaml file.
+**Ideas**;
+* Have a portRange specified and the installer picks off ports sequentially to assign them when needed (which is what users updating the .yaml tend to do anyways.
+* The port for the API mediation layer is the only one that should be exposed so needs to possibly be configured explicitly so leave this
+
 ## Deployment
 Our current modular monolith deployment topology has repercussions for installation, upgrade, scale, clustering, and end-user security audit requirements.  Install is generally easier as a modular monolith, as well as passing a security audit (single new STC as opposed to one-per-server). However upgrade, scale, and clustering requires total service shutdown and cloning. We should consider alternate install/deployment with component subset analysis for High Availability/Sysplex-Aware installations. 
 
@@ -81,10 +91,3 @@ More from @MattHogstrom on scale/cluster/ into Sysplex environments:
 
 > So far we’ve been focusing on Zowe running in an LPAR or with a specific consumer … I’m thinking forward to how do we want to have people deploy Zowe in a Sysplex (or even across Sysplexes if that makes sense) … I included a two slide deck (very rough) on what I think is an LPAR deployment and then a Sysplex deployment.  The main difference is that I think ZSS will likely need to run one instance on every LPAR (to support CB running) and then the other Zowe isntances can call out to the other Sysplex ZSS instances as needed for routing … not sure about the APIML but would we want to run multiple instances (to support availbility on two or more LPARs in a plex) and how do we want to route requests (Sysplex Distributor?) … I figured I’d kick off this discussion in Core since it applies to all projects … thoughts ?
 
-
-# 2. Backlog
-
-[98] (https://github.com/zowe)Don't run the .profile file to determine the environment variables.  This can launch into bash.  
-[127] (https://github.com/zowe/zowe-install-packaging/issues/127) allow tls option to be set for the TN-3270 app from a .yaml setting.  
-[144] (https://github.com/zowe/zowe-install-packaging/issues/144) Replace host name from everywhere the installer injects it and use IP address as host name isn't always resolved  
-[172] (https://github.com/zowe/zowe-install-packaging/issues/172) zowe-prereq-verify.sh to work with Top secret and ACF2  
