@@ -2,12 +2,13 @@ Capture the problems/feedback/issues with the Zowe install experience
 
 # 1. Big animal items
 
-- [Upgrade](#upgrade)
-- [Logging](#logging)
-- [Docs](#docs)
-- [Deployment Topology](#deployment)
-- [Configuration Settings](#configuration)
-- [Ports](#ports)
+- [Upgrade](#Upgrade)
+- [Logging](#Logging)
+- [Docs](#Docs)
+- [Deployment Topology](#Deployment)
+- [Configuration Settings](#Configuration)
+- [Plex wide](#Plex)
+- [Ports](#Ports)
 
 ## Upgrade 
 **As is**: How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
@@ -36,6 +37,10 @@ This needs to be outside of the installation directory for binaries.  Persists a
 
 At install time settings in the .yaml file for ports and other details are sed injected into a number of configuration files used by various runtimes (zLUX, ZSS, APIML, explorers, ...).  Problem: if a user wants to update these post install they need knowledge of which file(s) to update, likewise if they want to query the values.
 Solution: Have a central configuration .json file that is dynamic/live/current, and the runtimes pick up their values from there.
+
+### Plex
+
+Desire to install Zowe into a central plex wide location, e.g. /usr/lpp/zowe and have different configurations per LPAR.  This allows for easy upgrade of a central location of binaries across LPAR.
 
 ### Logs
 A place where Zowe logs are placed outside of the install dir.  Prefer `/var/zowe/logs/...` where /... can be logs by application or some other structure.  Prefer to follow the log paradigm used by Linux for familiarity.
