@@ -9,9 +9,30 @@ Capture the problems/feedback/issues with the Zowe install experience
 - [Configuration Settings](#Configuration)
 - [Plex wide](#Plex)
 - [Ports](#Ports)
+- [Microservices]
+- [Scalability]
+- [High Availability]
+- [Automation]
 
 ## Upgrade 
 **As is**: How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
+The current installer lays down a single runtime directory with 25 sub directories
+```
+  ~/zowe/1.0.0/
+    api-mediation
+    api-catalog
+    ...
+    zlux-app-manager
+    zlux-app-server
+    ...
+```
+This contains 
+   binaries for the node, Java and c executables for the API Mediation Layer (APIML) and the Virtual Desktop
+   scripts to start and stop Zowe and its servers, that also includes the MVS, USS and JES Explorer
+   information about the launch parms such as ports, location of Java, node, TCP/IP addresses
+   extension folders where extenders drop in new entries for the APIML and new Virtual Desktop apps.   
+   log folders
+   preference persistence data 
 
 ## Logging
 **As is**: Currently logs are disparate.  
