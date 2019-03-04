@@ -1,3 +1,6 @@
+This wiki for install is migrated to google docs at:  
+https://docs.google.com/document/d/1tkhj3Q4yXi0wYYzzRNU2H9l0D_9LWS7YjyYh1mHu0VE/edit?usp=sharing
+
 Capture the problems/feedback/issues with the Zowe install experience
 
 # 1. Big animal items
