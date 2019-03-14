@@ -1,21 +1,10 @@
 This wiki for install is migrated to google docs at:  
 https://docs.google.com/document/d/1tkhj3Q4yXi0wYYzzRNU2H9l0D_9LWS7YjyYh1mHu0VE/edit?usp=sharing
 
-Capture the problems/feedback/issues with the Zowe install experience
 
-# 1. Big animal items
+# 1. Topics
 
 - [Upgrade](#Upgrade)
-- [Logging](#Logging)
-- [Docs](#Docs)
-- [Deployment Topology](#Deployment)
-- [Configuration Settings](#Configuration)
-- [Plex wide](#Plex)
-- [Ports](#Ports)
-- [Microservices]
-- [Scalability]
-- [High Availability]
-- [Automation]
 
 ## Upgrade 
 **As is**: How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
