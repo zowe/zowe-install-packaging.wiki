@@ -19,7 +19,7 @@ SMP/E allows rollback of installs and install history auditing
 Can SMP/E be used by companies other than IBM or does it require IBM infrastructure ?
 SH: Do we need to consider the new z/OS install process as an alternative to SMP/e?
 
-- [Start](#Start)
+- [Configure](#Configure)
 
 C) As a developer or application tester from a single Zowe install I can start independent isolated Zowe runtimes without having to create separate Zowe installs.  This allows testing of a private dev/shared dev/staging environment for a developer of an extension MVD app or southbound API server.
 Some config data would be shared (key and trust store, dependency locations).  
