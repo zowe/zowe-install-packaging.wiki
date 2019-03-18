@@ -12,7 +12,7 @@ As a site if I have extended Zowe with additional non-base desktop apps, southbo
 
 - [Install](#Install)
 
-B) As a system programmer I can install Zowe using a recognized z/OS installer
+As a system programmer I can install Zowe using a recognized z/OS installer
 SMP/E allow binaries to be laid out but does not perform configuration.
 FMID allows an SMP/E installed package to be a shared component so subsequent SMP/E installs can detect and use, install if not present, and check levels.
 SMP/E allows rollback of installs and install history auditing
@@ -21,7 +21,7 @@ SH: Do we need to consider the new z/OS install process as an alternative to SMP
 
 - [Configure](#Configure)
 
-As a system programmer or developer I can configure variable configuration data in my Zowe instance in a single place (for example ports, locations of dependencies, keystores).  This could be a PARMLIB, and when a Zowe instance is started these values are injected into the environment.  There should be no (or very little need) to edit configuration data deep in the product files themselves
+As a system programmer or developer I can configure variable configuration data in my Zowe instance in a single place (for example ports, locations of dependencies, keystores).  This could be a PARMLIB, and when a Zowe instance is started these values are injected into the environment.  There should be no need to edit configuration data deep in files themselves, allowing a fully automated and paramaterized bring up of a Zowe instance.
 
 - [Start](#Start)
 
@@ -31,6 +31,10 @@ Some config data would be isolated (ports)
 Each independent instance can define extension apps (API southbound servers, MVD apps).
 
 - [Support](#Support)
+
+- [Extend](#Extend)
+
+
 
 D) As a system programmer I can keep a production of Zowe alive and install a staging version for testing of the next version(s) of Zowe
 
