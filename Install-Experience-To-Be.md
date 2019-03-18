@@ -10,7 +10,7 @@ User preferences include MVD pinned items, app preferences, …
 After the upgrade I do not have to redefine the configuration data.
 As a site if I have extended Zowe with additional non-base desktop apps, southbound servers, these are preserved during the upgraded and not lost 
 
-- [Upgrade](#Upgrade)
+- [Install](#Install)
 
 B) As a system programmer I can install Zowe using a recognized z/OS installer
 SMP/E allow binaries to be laid out but does not perform configuration.
@@ -18,6 +18,8 @@ FMID allows an SMP/E installed package to be a shared component so subsequent SM
 SMP/E allows rollback of installs and install history auditing
 Can SMP/E be used by companies other than IBM or does it require IBM infrastructure ?
 SH: Do we need to consider the new z/OS install process as an alternative to SMP/e?
+
+- [Start](#Start)
 
 C) As a developer or application tester from a single Zowe install I can start independent isolated Zowe runtimes without having to create separate Zowe installs.  This allows testing of a private dev/shared dev/staging environment for a developer of an extension MVD app or southbound API server.
 Some config data would be shared (key and trust store, dependency locations).  
