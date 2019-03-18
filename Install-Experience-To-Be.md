@@ -30,11 +30,19 @@ Some config data would be shared (key and trust store, dependency locations).
 Some config data would be isolated (ports)
 Each independent instance can define extension apps (API southbound servers, MVD apps).
 
-- [Support](#Support)
+- [Base Support](#Base Support)
 
 - [Extend](#Extend)
 
+As an ISV or distributor of an extension of Zowe's capabilities, I would like to be able to extend an already installed Zowe on a USS file system without requiring any changes to the base Zowe runtime of configuration.  This will allow upgrade of the base without my configuration extensions being lost.
 
+- [Commercial Support](#Commercial Support)
+
+- [Lifecycle](#Lifecycle)
+
+As a system programmer bringing up a Zowe instance, I can throttle which services are run.  Base ZWESVR will bring up the core services of API Mediation Layer and Virtual Desktop servers, however other services and applications can be configured to be not started, and can be started and stopped and lifecycled independently of the core.  Likewise core application services such as the API mediation layer or the desktop can be lifecycled without requiring the overriding started task to be stopped and restarted.
+
+-----
 
 D) As a system programmer I can keep a production of Zowe alive and install a staging version for testing of the next version(s) of Zowe
 
