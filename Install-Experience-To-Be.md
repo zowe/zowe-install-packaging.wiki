@@ -21,10 +21,16 @@ SH: Do we need to consider the new z/OS install process as an alternative to SMP
 
 - [Configure](#Configure)
 
-C) As a developer or application tester from a single Zowe install I can start independent isolated Zowe runtimes without having to create separate Zowe installs.  This allows testing of a private dev/shared dev/staging environment for a developer of an extension MVD app or southbound API server.
+As a system programmer or developer I can configure variable configuration data in my Zowe instance in a single place (for example ports, locations of dependencies, keystores).  This could be a PARMLIB, and when a Zowe instance is started these values are injected into the environment.  There should be no (or very little need) to edit configuration data deep in the product files themselves
+
+- [Start](#Start)
+
+As a developer or application tester from a single Zowe install I can start independent isolated Zowe runtimes without having to create separate Zowe installs.  This allows testing of a private dev/shared dev/staging environment for a developer of an extension MVD app or southbound API server.
 Some config data would be shared (key and trust store, dependency locations).  
 Some config data would be isolated (ports)
 Each independent instance can define extension apps (API southbound servers, MVD apps).
+
+- [Support](#Support)
 
 D) As a system programmer I can keep a production of Zowe alive and install a staging version for testing of the next version(s) of Zowe
 
