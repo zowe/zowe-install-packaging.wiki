@@ -38,9 +38,16 @@ As an ISV or distributor of an extension of Zowe's capabilities, I would like to
 
 - [Commercial Support](#Commercial Support)
 
+As a commercial vendor 
+
 - [Lifecycle](#Lifecycle)
 
 As a system programmer bringing up a Zowe instance, I can throttle which services are run.  Base ZWESVR will bring up the core services of API Mediation Layer and Virtual Desktop servers, however other services and applications can be configured to be not started, and can be started and stopped and lifecycled independently of the core.  Likewise core application services such as the API mediation layer or the desktop can be lifecycled without requiring the overriding started task to be stopped and restarted.
+
+- [User IDs](#User IDs)
+
+As an end user of Zowe I can see permission errors when the user ID running/installing Zowe doesn't have correct permissions to the SAF groups required by Zowe.
+As a security administration I can choose a default user id and group for the ZOWE started tasks and configuring read/write access to the Zowe USS folders.  I can also override these to be user and admin groups of my choice based on my company's security guidelines.
 
 -----
 
