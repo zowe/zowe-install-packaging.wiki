@@ -3,11 +3,26 @@ https://docs.google.com/document/d/1tkhj3Q4yXi0wYYzzRNU2H9l0D_9LWS7YjyYh1mHu0VE/
 
 # 1. Topics
 
-- [Upgrade](#Upgrade)
+- [How to install a Zowe](#Install)
+- [How to configure a Zowe](#Configure)
+- [How to upgrade a Zowe](#Upgrade)
+- [How to extend Zowe](#Extend)
 
-## Upgrade 
-**As is**: How to upgrade a Zowe runtime.  The installer currently overwrites all files so any preferences will be lost.  
-The current installer lays down a single runtime directory with 25 sub directories
+## Install 
+A single pax file zowe-v.r.m.pax is copied to a USS directory.  The user unpaxes this and runs two scripts.
+```zowe-install.sh``` which creates and configures a single runtime directory with 25 sub directories.  By default this is ~/zowe/v.r.m so it is created in the user's home directory.  A proclib ZOWESVR is created.  
+A second script ```zowe-apf-server-install.sh``` creates and configures the ZWESIS01 proclib that is the APF authorized load module, together with its associated z/OS Load library and parm library.  The script also configures security and other settings in support of ZWESIS01.
+
+### Pain points
+Lack of an enterprise installer that allows rollback, audit of install history, customer production acceptance
+Because the installer performs configuration depending on the permission of the user performing the install success is variable
+
+## Configure
+Configuration of Zowe is done before the install occurs.  The file ```zowe-install.sh``` can be edited to change defaults for port values and other settings and values.  During the install these values overwrite values held in a number of files in the configuration.  These are .sh,  .html,  .json.
+
+### Pain points
+Because configuration is done pre-install, changes to port values, certificate settings, and other values cannot be easily amended post install.  
+
 ```
   ~/zowe/1.0.0/
     api-mediation
@@ -17,6 +32,8 @@ The current installer lays down a single runtime directory with 25 sub directori
     zlux-app-server
     ...
 ```
+This represents the components for the core Zowe components (API Mediation Layer, Desktop) 
+
 This contains 
    binaries for the node, Java and c executables for the API Mediation Layer (APIML) and the Virtual Desktop
    scripts to start and stop Zowe and its servers, that also includes the MVS, USS and JES Explorer
@@ -24,6 +41,8 @@ This contains
    extension folders where extenders drop in new entries for the APIML and new Virtual Desktop apps.   
    log folders
    preference persistence data 
+
+## Upgrade
 
 ## Logging
 **As is**: Currently logs are disparate.  
