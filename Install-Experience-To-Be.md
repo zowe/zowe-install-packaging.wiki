@@ -28,7 +28,7 @@ As a site if I have extended Zowe with additional non-base desktop apps, southbo
 
 ### Configure ###
 
-As a system programmer or developer I can configure variable configuration data in my Zowe instance in a single place (for example ports, locations of dependencies, keystores).  This could be a PARMLIB, and when a Zowe instance is started these values are injected into the environment.  There should be no need to edit configuration data deep in files themselves, allowing a fully automated and paramaterized bring up of a Zowe instance.
+As a system programmer or developer I can configure variable configuration data in my Zowe instance in a single place (for example ports, locations of dependencies, keystores).  There should be no need to edit configuration data deep in files themselves, allowing a fully automated and paramaterized bring up of a Zowe instance.  Configuration of Zowe should be similar to other z/OS runtimes based on PROCLIB, PARMLIB pairing 
 
 https://github.com/zowe/zowe-install-packaging/issues/415
 
