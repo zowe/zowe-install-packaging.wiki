@@ -45,31 +45,6 @@ As a system programmer bringing up a Zowe instance, I can throttle which service
 
 As an ISV or distributor of an extension of Zowe's capabilities, I would like to be able to extend an already installed Zowe on a USS file system without requiring any changes to the base Zowe runtime of configuration.  This will allow upgrade of the base without my configuration extensions being lost.
 
-- [User IDs](#User IDs)
+### Sysplex aware ###
 
-As an end user of Zowe I can see permission errors when the user ID running/installing Zowe doesn't have correct permissions to the SAF groups required by Zowe.
-As a security administration I can choose a default user id and group for the ZOWE started tasks and configuring read/write access to the Zowe USS folders.  I can also override these to be user and admin groups of my choice based on my company's security guidelines.
-
------
-Backup:
-
-D) As a system programmer I can keep a production of Zowe alive and install a staging version for testing of the next version(s) of Zowe
-
-Research:  One server with multiple services in Eureaka.   Micro service works where each API comes from its own server.  How do we do this with one app server that has multiple apps in it ?
-	
-As a system programmer I can bring up a Zowe kernel and independently stop and start and upgrade individual micro services.
-	Zowe kernel includes the API mediation layer and MVD
-
-As a system programmer installing Zowe the first time I lay it down I will generate the certificate and import z/OSMF into the trust store, and I will not be required to do this on subsequent installs or upgrades.
-	The keystore, truststore, .cer files are part of the configuration data.
-
-
-E) As someone wanting to service Zowe I can collect consolidated log files
-
-User ID hill.
-
-Sysplex aware hill. 
-
-HA.   
-
-Address space hill.  Reduce / optimize the number of address spaces and allow independent cycling / migrating
+As a system programmer I can have a single instance of Zowe installed on an LPAR that is able to be started on other LPARs on the same sysplex
