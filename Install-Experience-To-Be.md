@@ -20,6 +20,7 @@ https://github.com/zowe/zowe-install-packaging/issues/414
 ### Upgrade ###
 
 As a system programmer I can update Zowe to the next release without losing configuration data or user preferences.
+
 Configuration data includes ports, key and trust store data, dependency locations (z/OSMF, Java, node).
 User preferences include MVD pinned items, app preferences, …
 After the upgrade I do not have to redefine the configuration data.
