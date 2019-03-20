@@ -27,6 +27,8 @@ As a site if I have extended Zowe with additional non-base desktop apps, southbo
 
 As a system programmer or developer I can configure variable configuration data in my Zowe instance in a single place (for example ports, locations of dependencies, keystores).  This could be a PARMLIB, and when a Zowe instance is started these values are injected into the environment.  There should be no need to edit configuration data deep in files themselves, allowing a fully automated and paramaterized bring up of a Zowe instance.
 
+https://github.com/zowe/zowe-install-packaging/issues/415
+
 ### Start ###
 
 As a developer or application tester from a single Zowe install I can start independent isolated Zowe runtimes without having to create separate Zowe installs.  This allows testing of a private dev/shared dev/staging environment for a developer of an extension MVD app or southbound API server.
