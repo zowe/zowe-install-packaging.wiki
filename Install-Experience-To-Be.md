@@ -6,6 +6,7 @@ Install Experience To Be:
 - [Upgrade](#Upgrade)
 - [Configure](#Configure)
 - [Start](#Start)
+- [Lifecycle](#Lifecycle)
 
 ### Enterprise Installer ### 
 
