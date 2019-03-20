@@ -4,11 +4,13 @@ Install Experience To Be:
 
 - [Install](#Install)
 
-### Enterprise Installer ### https://github.com/zowe/zowe-install-packaging/issues/414
+### Enterprise Installer ### 
 
 As a system programmer I can install Zowe using SMP/E
 As an extender of Zowe I can deliver emergency fixes and user mods to my customers
 As a customer I can have a single Zowe instance with supported extensions from multiple vendors without the need for duplicate base Zowe installs per vendor. 
+
+https://github.com/zowe/zowe-install-packaging/issues/414
 
 - [Upgrade](#Upgrade)
 
