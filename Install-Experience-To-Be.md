@@ -13,6 +13,7 @@ Install Experience To Be:
 As a system programmer I can install Zowe using SMP/E
 As an extender of Zowe I can deliver emergency fixes and user mods to my customers
 As a customer I can have a single Zowe instance with supported extensions from multiple vendors without the need for duplicate base Zowe installs per vendor. 
+As a customer with commercial offerings from different vendors on top of a single Zowe I do not incur any issues when receiving emergency fixes to the base Zowe that are detected by a particular vendor needing a fix to base Zowe code
 
 https://github.com/zowe/zowe-install-packaging/issues/414
 
