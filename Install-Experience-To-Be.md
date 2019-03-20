@@ -2,6 +2,14 @@ Install Experience To Be:
 
 # 1. Hills
 
+- [Install](#Install)
+
+### Enterprise Installer ### https://github.com/zowe/zowe-install-packaging/issues/414
+
+As a system programmer I can install Zowe using SMP/E
+As an extender of Zowe I can deliver emergency fixes and user mods to my customers
+As a customer I can have a single Zowe instance with supported extensions from multiple vendors without the need for duplicate base Zowe installs per vendor. 
+
 - [Upgrade](#Upgrade)
 
 As a system programmer I can update Zowe to the next release without losing configuration data or user preferences.
@@ -9,15 +17,6 @@ Configuration data includes ports, key and trust store data, dependency location
 User preferences include MVD pinned items, app preferences, …
 After the upgrade I do not have to redefine the configuration data.
 As a site if I have extended Zowe with additional non-base desktop apps, southbound servers, these are preserved during the upgraded and not lost 
-
-- [Install](#Install)
-
-As a system programmer I can install Zowe using a recognized z/OS installer
-SMP/E allow binaries to be laid out but does not perform configuration.
-FMID allows an SMP/E installed package to be a shared component so subsequent SMP/E installs can detect and use, install if not present, and check levels.
-SMP/E allows rollback of installs and install history auditing
-Can SMP/E be used by companies other than IBM or does it require IBM infrastructure ?
-SH: Do we need to consider the new z/OS install process as an alternative to SMP/e?
 
 - [Configure](#Configure)
 
@@ -29,6 +28,8 @@ As a developer or application tester from a single Zowe install I can start inde
 Some config data would be shared (key and trust store, dependency locations).  
 Some config data would be isolated (ports)
 Each independent instance can define extension apps (API southbound servers, MVD apps).
+
+
 
 - [Base Support](#Base Support)
 
@@ -50,6 +51,7 @@ As an end user of Zowe I can see permission errors when the user ID running/inst
 As a security administration I can choose a default user id and group for the ZOWE started tasks and configuring read/write access to the Zowe USS folders.  I can also override these to be user and admin groups of my choice based on my company's security guidelines.
 
 -----
+Backup:
 
 D) As a system programmer I can keep a production of Zowe alive and install a staging version for testing of the next version(s) of Zowe
 
