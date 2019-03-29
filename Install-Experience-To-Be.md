@@ -7,6 +7,11 @@ Install Experience To Be:
 - [Configure](#Configure)
 - [Start](#Start)
 - [Lifecycle](#Lifecycle)
+- [Extend](#Extend)
+- [Sysplex Aware](#Sysplex_Aware)
+- [Automation](#Automation]
+- [Development and Testing](#Development_and_Testing]
+
 
 ### Enterprise Installer ### 
 
@@ -57,3 +62,7 @@ As an ISV or distributor of an extension of Zowe's capabilities, I would like to
 ### Sysplex aware ###
 
 As a system programmer I can have a single instance of Zowe installed on an LPAR that is able to be started on other LPARs on the same sysplex
+
+### Automation
+
+As a system programmer installing and configuring Zowe instances, I can run the installation and configuration parts via automation (Zowe CLI script, z/OS shell scripts, z/OSMF workflows). The installation and configuration script need to be able to run in an unattended mode without requiring interaction with the user. I can provide all the input to processes in one place. The process needs to be repeatable - the same input leads to name results. I can provide configuration values explicitly so they are not used from global system configuration or user specific profile unless I want. The auto-detection capabilities are useful but should be overridable and should be separated from the installation process into an individual step before the installation actions start.
