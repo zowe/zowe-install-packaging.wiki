@@ -9,8 +9,8 @@ Install Experience To Be:
 - [Lifecycle](#Lifecycle)
 - [Extend](#Extend)
 - [Sysplex Aware](#Sysplex_Aware)
-- [Automation](#Automation]
-- [Development and Testing](#Development_and_Testing]
+- [Automation](#Automation)
+- [Development and Testing](#Development_and_Testing)
 
 
 ### Enterprise Installer ### 
