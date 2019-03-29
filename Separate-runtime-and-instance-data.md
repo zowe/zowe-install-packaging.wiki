@@ -2,6 +2,7 @@
 
 Hills:
 - [Upgrade](Install-Experience-To-Be#Upgrade)
+- [Extend](Install-Experience-To-Be#Extend)
 
 Note:
 - This is inspired by Brightside Enterprise API ML installation - https://docs.google.com/document/d/1WrzRCRot1BgFI-WrGz41lOpa1Zk5LAcfKWEx36TY04c/edit?usp=sharing
