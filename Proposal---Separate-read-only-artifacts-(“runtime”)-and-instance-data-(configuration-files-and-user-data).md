@@ -1,5 +1,8 @@
 # Separate runtime and instance data 
 
+Note:
+- This is inspired by Brightside Enterprise API ML installation - https://docs.google.com/document/d/1WrzRCRot1BgFI-WrGz41lOpa1Zk5LAcfKWEx36TY04c/edit?usp=sharing
+
 Goals:
 - Separate read-only artifacts ("runtime") and instance data (configuration files + user data)
 - Reorganize it and unify some conventions
