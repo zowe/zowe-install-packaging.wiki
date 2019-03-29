@@ -2,14 +2,14 @@ Install Experience To Be:
 
 # 1. Hills
 
-- [Enterprise Installer](#Enterprise_Installer)
-- [Upgrade](#Upgrade)
-- [Configure](#Configure)
-- [Start](#Start)
-- [Lifecycle](#Lifecycle)
-- [Extend](#Extend)
-- [Sysplex Aware](#Sysplex_Aware)
-- [Automation](#Automation)
+- [Enterprise Installer](#enterprise-installer)
+- [Upgrade](#upgrade)
+- [Configure](#configure)
+- [Start](#start)
+- [Lifecycle](#lifecycle)
+- [Extend](#extend)
+- [Sysplex Aware](#sysplex-aware)
+- [Automation](#automation)
 - [Development and Testing](#development-and-testing)
 
 
