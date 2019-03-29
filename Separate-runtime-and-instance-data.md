@@ -52,10 +52,10 @@ Structure:
         *   **scripts**
             *   api-mediation-start-gateway.sh
             *   ...
-    *   **jcls - ?**
+    *   **jcls** - ?
     *   **scripts**
         *   **internal**
-            *   **...**
+            *   ...
         *   zowe-start.sh
         *   zowe-stop.sh
         *   zowe-certificate-management.sh (a smart version that is connected to the current instance keystore)
@@ -71,7 +71,7 @@ Structure:
         *   **plugins**
             *   vendor-appid.json
             *   ...
-        *   **config - configuration of the apps?
+        *   **config** - configuration of the apps?
         *   **data** - a place where apps can mount their zFS filesystems for large data
     *   **zlux**
         *   **server-config**
