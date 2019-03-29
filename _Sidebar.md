@@ -2,3 +2,4 @@
 - [Install Wiki As Is for 1.0](https://github.com/zowe/zowe-install-packaging/wiki/Install-Experience-As-Is)
 - [Install Wiki To Be](https://github.com/zowe/zowe-install-packaging/wiki/Install-Experience-To-Be)
   - [Enterprise Installer SMP/E](https://github.com/zowe/zowe-install-packaging/issues/414)
+  - [Separate runtime and instance data](Separate-runtime-and-instance-data)
