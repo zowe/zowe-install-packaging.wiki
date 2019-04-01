@@ -98,10 +98,64 @@ One possible approach to SMP/E installation is to take the files that are instal
  
 ## Proposal
 
-- Each component of Zowe is packaged using an existing package manager (for example Yarn - https://yarnpkg.com/ or npm - https://www.npmjs.com/package/npm) that can run on z/OS and on other platforms (it limits us to Java or Node.js, possibly Bash)
+- Each component of Zowe is packaged using an existing package manager (for example Yarn - https://yarnpkg.com/ or npm - https://www.npmjs.com/package/npm) that can run on z/OS and on other platforms (it limits us to Java or Node.js, possibly Bash). We assume that Yarn is chosen in examples of the document
 - The Zowe on z/OS is a set of Zowe packages and their dependencies
 - The installation (laying the files down a file system) is done by the "package manager" which checks dependencies and installs packages from a repository of the packages (npmjs.com, Zowe Artifactory, a directory on zFS from SMP/E installation)
+  - The command for Yarn installing all dependencies `yarn install --offline --production --cache-folder <package-repository>`
 - Any installation can be updated by new package(s) that can come from any source
+  - Using `yarn add package-path-or-specification` (see https://yarnpkg.com/en/docs/cli/add)
 - Zowe packages that do not require z/OS can be running on any platform that has the Java and Node.js prereqs (for example Windows, macOS, Linux, Docker)
 - The SMP/E packaging packages the Zowe packages (archives) as SMP/E elements together with an "installation wrapper" that installs the packages using the package manager
-- The configuration scripts are another package that can be updated
+  - The wrapper checks the prereqs (Node.js), bootstraps the package manager, extracts the package specifications `package.json` and `yarn.lock` and starts the installation by running `yarn install`
+- The z/OS specific packages (e.g. `zowe-zss`) will have the `os` set in package JSON to be the on for z/OS
+- The configuration scripts are just another package that can be updated via the package manager (they will be in `zowe-config` package which will be dependent on other packages - e.g. `zowe-api-mediation` or `zowe-api-mediation-config`)
+  
+### Use cases
+
+#### Non-SMP/E PAX installation
+
+1. The user extracts the PAX in the same way as for 1.0.x version
+2. User executes `zowe-install.sh` that calls Yarn to extract the packages to the runtime directory (no configuration is done), the runtime directory is a parameter of the installation script
+3. User creates `zowe-config.yaml` in a user directory or has an existing configuration file
+4. User executes `zowe-config.sh` from `<zowe-runtime>/install` that will configure new Zowe instance in a different zFS than the runtime
+
+#### SMP/E PAX installation
+
+1. User creates new SMP/E environment by following the process or submitting GIMUNZIP JCL in the PAX and then running SMP/E JCLs that are in one dataset extracted from the GIMZIP files, or my using z/OSMF portable package, or CA MSM
+2. The target-zone zFS file contains the same files as the PAX file from method #1
+   - SMP/E will also call `zowe-install.sh` so the target zFS will contain not just the source package but also the runtime
+3. The rest are the same configuration steps
+
+#### Online installation
+
+Steps 1 and 2 can be replaced by `npm install -g yarm; yarn install zowe-core`.
+The packages will be downloaded from npmjs.com or yarnpkg.org.
+
+#### Update
+
+Update is started by updating the packages via the package manager.
+SMP/E can be used to update the package repository and eventually running the package manager. Non-SMP/E PAX file can be used to update existing package repository.
+
+The update process will need call configuration in some cases. The packages should have additional action `config` that needs to support configuration in cases that the instance is already configured from the previous installation and update the configuration and migrate the data.
+
+#### Development version installation/update
+
+Any instance of Zowe can be updated by new packages from any source including package built by a developer on the workstation or a branch build. Only a single package can be used without.
+
+#### Installation on other platforms
+
+The package manager can be used to install components that do not require z/OS on any platform that support the package manager and the required platform (Java, Node.js). The installation is same, distribute the packages somehow and then use the package manager.
+
+#### Benefits of using existing package manager
+
+- Does the work of extracting well
+- Defines common format
+- Supported by existing tools (Artifactory, Npmjs.com)
+- Support dependencies
+  - We can easily replace a big package by smaller packages (e.g. API ML by a package for each service)
+- Provide standardized information about what is exactly installed
+- Checks consistency (hashes)
+- Support upgrades
+- Decouples the source repository from the installation process
+- Some package manager can be extended by additional actions (e.g. `install-zos` for z/OS specific actions during installation, `config` and `zos-config` for configuration actions)
+- Can be used on other platforms than z/OS for non-z/OS only components
