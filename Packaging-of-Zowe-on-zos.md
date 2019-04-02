@@ -98,15 +98,15 @@ One possible approach to SMP/E installation is to take the files that are instal
  
 ## Proposal
 
-- Each component of Zowe is packaged using an existing package manager (for example Yarn - https://yarnpkg.com/ or npm - https://www.npmjs.com/package/npm) that can run on z/OS and on other platforms (it limits us to Java or Node.js, possibly Bash). We assume that Yarn is chosen in examples of the document
+- Each component of Zowe is packaged using an existing package manager (for example Yarn - https://yarnpkg.com/ or Npm - https://www.npmjs.com/package/npm) that can run on z/OS and on other platforms (it limits us to Java or Node.js, possibly Bash). We assume that Npm is chosen in examples of the document
 - The Zowe on z/OS is a set of Zowe packages and their dependencies
 - The installation (laying the files down a file system) is done by the "package manager" which checks dependencies and installs packages from a repository of the packages (npmjs.com, Zowe Artifactory, a directory on zFS from SMP/E installation)
-  - The command for Yarn installing all dependencies `yarn install --offline --production --cache-folder <package-repository>`
+  - The command for Yarn to instal all dependencies `yarn install --offline --production --cache-folder <package-repository>`
 - Any installation can be updated by new package(s) that can come from any source
-  - Using `yarn add package-path-or-specification` (see https://yarnpkg.com/en/docs/cli/add)
+  - Using `npm install package-path-or-specification` (see https://docs.npmjs.com/cli/install)
 - Zowe packages that do not require z/OS can be running on any platform that has the Java and Node.js prereqs (for example Windows, macOS, Linux, Docker)
 - The SMP/E packaging packages the Zowe packages (archives) as SMP/E elements together with an "installation wrapper" that installs the packages using the package manager
-  - The wrapper checks the prereqs (Node.js), bootstraps the package manager, extracts the package specifications `package.json` and `yarn.lock` and starts the installation by running `yarn install`
+  - The wrapper checks the prereqs (Node.js), bootstraps the package manager, extracts the package specifications `package.json` and `package-lock.json` and starts the installation by running `npm install`
 - The z/OS specific packages (e.g. `zowe-zss`) will have the `os` set in package JSON to be the on for z/OS
 - The configuration scripts are just another package that can be updated via the package manager (they will be in `zowe-config` package which will be dependent on other packages - e.g. `zowe-api-mediation` or `zowe-api-mediation-config`)
   
@@ -117,7 +117,7 @@ One possible approach to SMP/E installation is to take the files that are instal
 #### Non-SMP/E PAX installation
 
 1. The user extracts the PAX in the same way as for 1.0.x version
-2. User executes `zowe-install.sh` that calls Yarn to extract the packages to the runtime directory (no configuration is done), the runtime directory is a parameter of the installation script
+2. User executes `zowe-install.sh` that calls Npm to extract the packages to the runtime directory (no configuration is done), the runtime directory is a parameter of the installation script
 3. User creates `zowe-config.yaml` in a user directory or has an existing configuration file
 4. User executes `zowe-config.sh` from `<zowe-runtime>/install` that will configure new Zowe instance in a different zFS than the runtime
 
@@ -130,8 +130,8 @@ One possible approach to SMP/E installation is to take the files that are instal
 
 #### Online installation
 
-Steps 1 and 2 can be replaced by `npm install -g yarm; yarn install zowe-core`.
-The packages will be downloaded from npmjs.com or yarnpkg.org.
+Steps 1 and 2 can be replaced by `npm install zowe-zos`.
+The packages will be downloaded from npmjs.com.
 
 #### Update
 

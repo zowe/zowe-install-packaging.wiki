@@ -5,7 +5,7 @@
 !define mDirectory rectangle #Salmon 
 !define Element rectangle #LightGoldenRodYellow
 
-package "Yarn packages" as yarnPackages {
+package "Npm packages" as npmPackages {
     Component "Zowe z/OS" as zowe
     Component "API Mediation Layer" as apiml
     Component "Certificate Manager" as cm
@@ -19,7 +19,7 @@ package "Yarn packages" as yarnPackages {
     Component "Explorer MVS" as explorerMvs
     Component "..." as zosComponents
     Component "Configuration" as config
-    Component ""a Yarn package"" as package
+    Component ""a Npm package"" as package
 }
 
 package "Zowe Artificatory" as artifactory {
@@ -60,7 +60,7 @@ package "Runtime File System" as runtime {
     }
     
     mFile "package.json"
-    mFile "yarn.lock"
+    mFile "package-lock.json"
 }
 
 package "Non-SMP/E PAX file" as paxFile {
@@ -110,7 +110,7 @@ pZowe -..-> rZowe
 artifactory -.down.-> runtimePackages
 artifactory -..-> smpe
 artifactory -..-> paxFile
-yarnPackages -..-> artifactory
+npmPackages -..-> artifactory
 paxFile -.down.-> runtimePackages
 smpe -.down.-> runtimePackages
 
