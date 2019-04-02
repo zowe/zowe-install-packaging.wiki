@@ -63,7 +63,7 @@ Structure:
         *   zowe-start.sh
         *   zowe-stop.sh
         *   zowe-certificate-management.sh (a smart version that is connected to the current instance keystore)
-    *   **config **- configuration parameter shared by Zowe instance
+    *   **config** - configuration parameter shared by Zowe instance
         *   zowe.json
             *   appPath - list of directories where apps can be installed to
             *   keystorePath - directory with Zowe keystore (or keyring name in future)
