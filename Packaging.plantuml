@@ -87,7 +87,7 @@ package "SMP/E packaging" as smpe {
     }
 }
 
-note left of smpe: SMP/E package and non-SMP/E PAX file are created from released packages in Zowe Artifactory\nThey both distribute NPM packages to zFS without need to online access to NPM
+note top of smpe: SMP/E package and non-SMP/E PAX file are created from released packages in Zowe Artifactory\nThey both distribute NPM packages to zFS without need to online access to NPM
 
 package "Configured Instance File System" as instance {
     mDirectory "/runtime" as runtimeLink
