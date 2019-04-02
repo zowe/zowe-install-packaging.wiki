@@ -55,7 +55,7 @@ package "Runtime File System" as runtime {
             }
         }
         package "..." {
-            rectangle "other installed packages"
+            rectangle "Files from installed packages (installed by Npm)"
         }
     }
     

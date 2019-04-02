@@ -77,3 +77,6 @@ The installation and configuration script need to be able to run in an unattende
 As a Zowe contributor, I can see the effects of my code changes as early as possible in the development process. I do not wait for a long time and do a lot of effort to see my changes in a PAX file and installed to z/OS. I can update my instance of Zowe on my workstation or my z/OS system quickly and with a good level of granularity using a standard process without ad-hoc update scripts.
 
 This item is quite important because it enables us to developing Zowe in a better way.
+
+Technical details:
+- [Packaging of Zowe on z/OS](Packaging-of-Zowe-on-zos)

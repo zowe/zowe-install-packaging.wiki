@@ -101,7 +101,7 @@ One possible approach to SMP/E installation is to take the files that are instal
 - Each component of Zowe is packaged using an existing package manager (for example Yarn - https://yarnpkg.com/ or Npm - https://www.npmjs.com/package/npm) that can run on z/OS and on other platforms (it limits us to Java or Node.js, possibly Bash). We assume that Npm is chosen in examples of the document
 - The Zowe on z/OS is a set of Zowe packages and their dependencies
 - The installation (laying the files down a file system) is done by the "package manager" which checks dependencies and installs packages from a repository of the packages (npmjs.com, Zowe Artifactory, a directory on zFS from SMP/E installation)
-  - The command for Yarn to instal all dependencies `yarn install --offline --production --cache-folder <package-repository>`
+  - The command for Yarn to install all dependencies `yarn install --offline --production --cache-folder <package-repository>`
 - Any installation can be updated by new package(s) that can come from any source
   - Using `npm install package-path-or-specification` (see https://docs.npmjs.com/cli/install)
 - Zowe packages that do not require z/OS can be running on any platform that has the Java and Node.js prereqs (for example Windows, macOS, Linux, Docker)
@@ -148,6 +148,14 @@ Any instance of Zowe can be updated by new packages from any source including pa
 
 The package manager can be used to install components that do not require z/OS on any platform that support the package manager and the required platform (Java, Node.js). The installation is same, distribute the packages somehow and then use the package manager.
 
+# Configuration
+
+- Additional actions (`config` and `zos-config` for configuration actions) will be added added as scripts in `bin` directory of each package
+- They will be called by `zowe-config.json` that will obtain the list of packages from the package manager and call these actions if present
+- The input to these actions will be the instance directory that contains the configuration parameters
+- The config action updates metadata in `/config` directory to contain correct version information for the configuration (for purposes of migrations)
+- The configuration and configuration updates are running as transaction (if one action fails then the original state is preserved)
+
 #### Benefits of using existing package manager
 
 - Does the work of extracting well
@@ -159,9 +167,9 @@ The package manager can be used to install components that do not require z/OS o
 - Checks consistency (hashes)
 - Support upgrades
 - Decouples the source repository from the installation process
-- Some package manager can be extended by additional actions (e.g. `install-zos` for z/OS specific actions during installation, `config` and `zos-config` for configuration actions)
 - Can be used on other platforms than z/OS for non-z/OS only components
 - Forces to do packaging in a structured way
+- Additional actions (e.g. `install-zos` for z/OS specific actions during installation) can be defined in the package on predefined place
 
 #### Disadvantages
 
