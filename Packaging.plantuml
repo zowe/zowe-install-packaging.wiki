@@ -1,0 +1,125 @@
+@startuml Packaging
+!define Component rectangle #lightgreen
+!define Package rectangle #yellow
+!define mFile rectangle #orange
+!define mDirectory rectangle #Salmon 
+!define Element rectangle #LightGoldenRodYellow
+
+package "Yarn packages" as yarnPackages {
+    Component "Zowe z/OS" as zowe
+    Component "API Mediation Layer" as apiml
+    Component "Certificate Manager" as cm
+    Component "API Gateway" as gateway
+    Component "Discovery" as discovery
+    Component "API Catalog" as catalog
+    Component "Zowe Application Framework" as zaf
+    Component "..." as zafComponents
+    Component "z/OS Services" as zosServices
+    Component "Data Sets API Server" as datasetsApi
+    Component "Explorer MVS" as explorerMvs
+    Component "..." as zosComponents
+    Component "Configuration" as config
+    Component ""a Yarn package"" as package
+}
+
+package "Zowe Artificatory" as artifactory {
+    Package "zowe-zos-1.0.0.tgz" as pZowe
+    Package "zowe-api-mediation-1.0.0.tgz" as pApiml
+    Package "zowe-api-gateway-1.0.0.tgz" as pGateway
+    Package "zowe-api-discovery-1.0.0.tgz" as pDiscovery
+    Package "zowe-api-catalog-1.0.0.tgz" as pCatalog
+    Package "zowe-api-cm-1.0.0.tgz" as pCm
+}
+
+package "Runtime File System" as runtime {
+    package "/packages" as runtimePackages {
+        mFile "zowe-zos-1.0.0.tgz" as rZowe
+        mFile "zowe-api-mediation-1.0.0.tgz" as rApiml
+        mFile "zowe-api-gateway-1.0.0.tgz" as rGateway
+        mFile "zowe-api-discovery-1.0.0.tgz" as rDiscovery
+        mFile "zowe-api-catalog-1.0.0.tgz" as rCatalog
+        mFile "zowe-api-cm-1.0.0.tgz" as rCm
+    }
+
+    package "/install" as installScripts {
+        mFile "zowe-install.sh"
+    }
+
+    package "/modules" as modules {
+        package "/api-mediation" as dApiml {
+            package "/bin" {
+                mFile "gateway-service.jar"
+            }
+            package "/template" {
+                mFile "gateway-service.sh"
+            }
+        }
+        package "..." {
+            rectangle "other installed packages"
+        }
+    }
+    
+    mFile "package.json"
+    mFile "yarn.lock"
+}
+
+package "Non-SMP/E PAX file" as paxFile {
+    rectangle "Packages and installation scripts packaged into one PAX file"
+}
+
+package "SMP/E packaging" as smpe {
+    package "FMID ZWE100" { 
+        Element ZWEZOS
+        Element ZWEACM
+        Element ZWEAGW
+        Element ZWEADS
+        Element ZWEAAC
+    }
+}
+
+package "Configured Instance File System" as instance {
+    mDirectory "/runtime" as runtimeLink
+    package "/api-mediation" {
+        mDirectory "/api-defs"
+        mDirectory "/bin" as apimlBin
+        mDirectory "/keystore"
+    }
+    mDirectory "/config"
+    mDirectory "/bin" as zoweBin
+    mDirectory "/jcls"
+    mDirectory "/apps"
+}
+
+zowe -down-> apiml
+zowe -down-> zaf
+zowe -down-> zosServices
+zowe -down-> config 
+apiml -down-> cm
+apiml -down-> gateway
+apiml -down-> discovery
+apiml -down-> catalog
+zosServices -down-> explorerMvs
+zosServices -down-> datasetsApi
+zosServices -down-> zosComponents
+zaf -down-> zafComponents
+zosServices -.left.-> apiml
+zosServices -.left.-> zaf
+
+zowe -..-> pZowe
+pZowe -..-> rZowe
+artifactory -.down.-> runtimePackages
+artifactory -..-> smpe
+artifactory -..-> paxFile
+yarnPackages -..-> artifactory
+paxFile -.down.-> runtimePackages
+smpe -.down.-> runtimePackages
+
+gateway -..-> pGateway
+pGateway -..-> rGateway
+pGateway -..-> ZWEAGW
+ZWEAGW -..-> rGateway
+
+rApiml -..-> dApiml
+
+runtimeLink --> runtime
+@enduml

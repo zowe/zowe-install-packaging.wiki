@@ -112,6 +112,8 @@ One possible approach to SMP/E installation is to take the files that are instal
   
 ### Use cases
 
+![Packaging Diagram](images/Packaging/Packaging.png)
+
 #### Non-SMP/E PAX installation
 
 1. The user extracts the PAX in the same way as for 1.0.x version
@@ -159,3 +161,10 @@ The package manager can be used to install components that do not require z/OS o
 - Decouples the source repository from the installation process
 - Some package manager can be extended by additional actions (e.g. `install-zos` for z/OS specific actions during installation, `config` and `zos-config` for configuration actions)
 - Can be used on other platforms than z/OS for non-z/OS only components
+- Forces to do packaging in a structured way
+
+#### Disadvantages
+
+- Another dependency that needs to be supported
+- Mainframe specific thing will have to be done on top of the package manager
+- Not easy to do quick hacks
