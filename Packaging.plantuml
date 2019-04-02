@@ -22,6 +22,8 @@ package "Npm packages" as npmPackages {
     Component ""a Npm package"" as package
 }
 
+note top of npmPackages: Each Zowe project can result in one or more NPM packages
+
 package "Zowe Artificatory" as artifactory {
     Package "zowe-zos-1.0.0.tgz" as pZowe
     Package "zowe-api-mediation-1.0.0.tgz" as pApiml
@@ -31,7 +33,9 @@ package "Zowe Artificatory" as artifactory {
     Package "zowe-api-cm-1.0.0.tgz" as pCm
 }
 
-package "Runtime File System" as runtime {
+note top of artifactory: Development and released versions of these packages are published to Artificatory or public package repository
+
+package "SMP/E Target File System" as smpeTarget {
     package "/packages" as runtimePackages {
         mFile "zowe-zos-1.0.0.tgz" as rZowe
         mFile "zowe-api-mediation-1.0.0.tgz" as rApiml
@@ -44,7 +48,11 @@ package "Runtime File System" as runtime {
     package "/install" as installScripts {
         mFile "zowe-install.sh"
     }
+}
 
+note left of smpeTarget: The wrapper zowe-install.sh calls package manager to install the packages\nfrom offline repository in the SMP/E target filesystem
+
+package "Runtime File System" as runtime {
     package "/modules" as modules {
         package "/api-mediation" as dApiml {
             package "/bin" {
@@ -63,6 +71,8 @@ package "Runtime File System" as runtime {
     mFile "package-lock.json"
 }
 
+note bottom of runtime: Installed artifacts needed to start the Zowe\n(excluding configuration and user data)\nSame result can be achived by installing from online repository
+ 
 package "Non-SMP/E PAX file" as paxFile {
     rectangle "Packages and installation scripts packaged into one PAX file"
 }
@@ -77,6 +87,8 @@ package "SMP/E packaging" as smpe {
     }
 }
 
+note left of smpe: SMP/E package and non-SMP/E PAX file are created from released packages in Zowe Artifactory\nThey both distribute NPM packages to zFS without need to online access to NPM
+
 package "Configured Instance File System" as instance {
     mDirectory "/runtime" as runtimeLink
     package "/api-mediation" {
@@ -89,6 +101,8 @@ package "Configured Instance File System" as instance {
     mDirectory "/jcls"
     mDirectory "/apps"
 }
+
+note bottom of instance: Configuration of a running instance and user data\nConnected 
 
 zowe -down-> apiml
 zowe -down-> zaf
@@ -108,6 +122,7 @@ zosServices -.left.-> zaf
 zowe -..-> pZowe
 pZowe -..-> rZowe
 artifactory -.down.-> runtimePackages
+artifactory -.down.-> runtime
 artifactory -..-> smpe
 artifactory -..-> paxFile
 npmPackages -..-> artifactory

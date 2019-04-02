@@ -176,3 +176,8 @@ The package manager can be used to install components that do not require z/OS o
 - Another dependency that needs to be supported
 - Mainframe specific thing will have to be done on top of the package manager
 - Not easy to do quick hacks
+
+
+TODO:
+- Add comments to arrows
+- Split SMP/E Target and Runtime
