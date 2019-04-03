@@ -113,10 +113,13 @@ The second goal is to make installation in the development environment, on and o
   - The wrapper checks the prereqs (Node.js), bootstraps the package manager, extracts the package specifications `package.json` and `package-lock.json` and starts the installation by running `npm install`
 - The z/OS specific packages (e.g. `zowe-zss`) will have the `os` set in package JSON to be the one for z/OS
 - The configuration scripts are just another package that can be updated via the package manager (they will be in `zowe-config` package which will be dependent on other packages - e.g. `zowe-api-mediation` or `zowe-api-mediation-config`)
-  
-### Use cases
+
 
 ![Packaging Diagram](images/Packaging/Packaging.png)
+
+[Full size](images/Packaging/Packaging.png)
+  
+### Use cases
 
 #### Non-SMP/E PAX installation
 
