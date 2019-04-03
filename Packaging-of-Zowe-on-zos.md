@@ -114,10 +114,7 @@ The second goal is to make installation in the development environment, on and o
 - The z/OS specific packages (e.g. `zowe-zss`) will have the `os` set in package JSON to be the one for z/OS
 - The configuration scripts are just another package that can be updated via the package manager (they will be in `zowe-config` package which will be dependent on other packages - e.g. `zowe-api-mediation` or `zowe-api-mediation-config`)
 
-
-![Packaging Diagram](images/Packaging/Packaging.png)
-
-[Full size](images/Packaging/Packaging.png)
+[![Packaging Diagram](images/Packaging/Packaging.png)](images/Packaging/Packaging.png)
   
 ### Use cases
 
