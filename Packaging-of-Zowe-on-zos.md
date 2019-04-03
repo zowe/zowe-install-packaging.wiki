@@ -86,7 +86,7 @@ The `install/zowe-install.sh` script executes scripts in the `scripts` directory
 - Modify files in the Zowe instance directory
 - Copy a member to PROCLIB
 
-How a file gets to the Zowe PAX file for z/OS?
+How does a file get to the Zowe PAX file for z/OS?
 
 1. The file is stored in GitHub of a Zowe project (for example https://github.com/zowe/api-layer/blob/master/scripts/apiml_cm.sh) or is used by the build process of a Zowe project and ends up in an artifact (for example: `gateway-service/build/libs/gateway-service.jar`)
 2. The project has its own process how the artifacts for Zowe are prepared (for example https://github.com/zowe/api-layer/blob/master/zowe-install/build.gradle)
@@ -94,9 +94,13 @@ How a file gets to the Zowe PAX file for z/OS?
 4. The zowe-install-packaging pipeline that can run only of Zowe Jenkins (https://github.com/zowe/zowe-install-packaging/blob/master/Jenkinsfile) gets the artifacts using specification at https://github.com/zowe/zowe-install-packaging/blob/master/artifactory-download-spec.json.template to download all the necessary artifacts
 5. These artifacts together with other files are added to the Zowe PAX file for z/OS.
 
-One possible approach to SMP/E installation is to take the files that are installed by Zowe installation and package them as SMP/E elements (e.g. PAX file for each directory that then explored by `pax` during SMP/E APPLY phase).
+One possible approach to SMP/E installation is to take the files that are installed by Zowe installation and package them as SMP/E elements (e.g. PAX file for each directory that then explored by `pax` during SMP/E APPLY phase). Another approach is described in the proposal.
  
 ## Proposal
+
+The main idea is to use SMP/E only for one thing - trusted distribution of "packages" to z/OS. By "package", we mean a package in a format that is platform independent, for example, an NPM package. The goal is to base the packaging on tools that are proven in more complex use cases. 
+
+The second goal is to make installation in the development environment, on and off z/OS, on a workstation. Running all components on PC requires a lot of understanding of how each component works and is configured and is the layout of files is different from Zowe installation on z/OS. Replacing a single component on z/OS without reinstalling full Zowe requires a lot of knowledge too and differs for each component. Using standard packaging will help address these complexities and inconsistencies. 
 
 - Each component of Zowe is packaged using an existing package manager (for example Yarn - https://yarnpkg.com/ or Npm - https://www.npmjs.com/package/npm) that can run on z/OS and on other platforms (it limits us to Java or Node.js, possibly Bash). We assume that Npm is chosen in examples of the document
 - The Zowe on z/OS is a set of Zowe packages and their dependencies
@@ -107,7 +111,7 @@ One possible approach to SMP/E installation is to take the files that are instal
 - Zowe packages that do not require z/OS can be running on any platform that has the Java and Node.js prereqs (for example Windows, macOS, Linux, Docker)
 - The SMP/E packaging packages the Zowe packages (archives) as SMP/E elements together with an "installation wrapper" that installs the packages using the package manager
   - The wrapper checks the prereqs (Node.js), bootstraps the package manager, extracts the package specifications `package.json` and `package-lock.json` and starts the installation by running `npm install`
-- The z/OS specific packages (e.g. `zowe-zss`) will have the `os` set in package JSON to be the on for z/OS
+- The z/OS specific packages (e.g. `zowe-zss`) will have the `os` set in package JSON to be the one for z/OS
 - The configuration scripts are just another package that can be updated via the package manager (they will be in `zowe-config` package which will be dependent on other packages - e.g. `zowe-api-mediation` or `zowe-api-mediation-config`)
   
 ### Use cases
@@ -117,13 +121,13 @@ One possible approach to SMP/E installation is to take the files that are instal
 #### Non-SMP/E PAX installation
 
 1. The user extracts the PAX in the same way as for 1.0.x version
-2. User executes `zowe-install.sh` that calls Npm to extract the packages to the runtime directory (no configuration is done), the runtime directory is a parameter of the installation script
-3. User creates `zowe-config.yaml` in a user directory or has an existing configuration file
-4. User executes `zowe-config.sh` from `<zowe-runtime>/install` that will configure new Zowe instance in a different zFS than the runtime
+2. The user executes `zowe-install.sh` that calls Npm to extract the packages to the runtime directory (no configuration is done), the runtime directory is a parameter of the installation script
+3. The user creates `zowe-config.yaml` in a user directory or has an existing configuration file
+4. The user executes `zowe-config.sh` from `<zowe-runtime>/install` that will configure new Zowe instance in a different zFS than the runtime
 
 #### SMP/E PAX installation
 
-1. User creates new SMP/E environment by following the process or submitting GIMUNZIP JCL in the PAX and then running SMP/E JCLs that are in one dataset extracted from the GIMZIP files, or my using z/OSMF portable package, or CA MSM
+1. The user creates new SMP/E environment by following the process or submitting GIMUNZIP JCL in the PAX and then running SMP/E JCLs that are in one dataset extracted from the GIMZIP files, or by using z/OSMF portable package, or CA MSM
 2. The target-zone zFS file contains the same files as the PAX file from method #1
    - SMP/E will also call `zowe-install.sh` so the target zFS will contain not just the source package but also the runtime
 3. The rest are the same configuration steps
@@ -135,8 +139,8 @@ The packages will be downloaded from npmjs.com.
 
 #### Update
 
-Update is started by updating the packages via the package manager.
-SMP/E can be used to update the package repository and eventually running the package manager. Non-SMP/E PAX file can be used to update existing package repository.
+The update is started by updating the packages via the package manager.
+SMP/E can be used to update the package repository and eventually running the package manager. Non-SMP/E PAX file can be used to update an existing package repository.
 
 The update process will need call configuration in some cases. The packages should have additional action `config` that needs to support configuration in cases that the instance is already configured from the previous installation and update the configuration and migrate the data.
 
@@ -146,17 +150,17 @@ Any instance of Zowe can be updated by new packages from any source including pa
 
 #### Installation on other platforms
 
-The package manager can be used to install components that do not require z/OS on any platform that support the package manager and the required platform (Java, Node.js). The installation is same, distribute the packages somehow and then use the package manager.
+The package manager can be used to install components that do not require z/OS on any platform that supports the package manager and the required platform (Java, Node.js). The installation is the same, distribute the packages somehow and then use the package manager.
 
 # Configuration
 
-- Additional actions (`config` and `zos-config` for configuration actions) will be added added as scripts in `bin` directory of each package
+- Additional actions (`config` and `zos-config` for configuration actions) will be added as scripts in `bin` directory of each package
 - They will be called by `zowe-config.json` that will obtain the list of packages from the package manager and call these actions if present
 - The input to these actions will be the instance directory that contains the configuration parameters
 - The config action updates metadata in `/config` directory to contain correct version information for the configuration (for purposes of migrations)
-- The configuration and configuration updates are running as transaction (if one action fails then the original state is preserved)
+- The configuration and configuration updates are running as a transaction (if one action fails then the original state is preserved)
 
-#### Benefits of using existing package manager
+#### Benefits of using an existing package manager
 
 - Does the work of extracting well
 - Defines common format
@@ -167,7 +171,7 @@ The package manager can be used to install components that do not require z/OS o
 - Checks consistency (hashes)
 - Support upgrades
 - Decouples the source repository from the installation process
-- Can be used on other platforms than z/OS for non-z/OS only components
+- Can be used on other platforms than z/OS for non z/OS only components
 - Forces to do packaging in a structured way
 - Additional actions (e.g. `install-zos` for z/OS specific actions during installation) can be defined in the package on predefined place
 
@@ -176,8 +180,3 @@ The package manager can be used to install components that do not require z/OS o
 - Another dependency that needs to be supported
 - Mainframe specific thing will have to be done on top of the package manager
 - Not easy to do quick hacks
-
-
-TODO:
-- Add comments to arrows
-- Split SMP/E Target and Runtime
