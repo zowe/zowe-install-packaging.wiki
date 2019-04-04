@@ -172,6 +172,8 @@ The package manager can be used to install components that do not require z/OS o
 - Support upgrades
 - Decouples the source repository from the installation process
 - Can be used on other platforms than z/OS for non z/OS only components
+  - For development and testing outside of z/OS
+  - For running in production on different platforms - Linux (on System z), Docker (on z/OS)
 - Forces to do packaging in a structured way
 - Additional actions (e.g. `install-zos` for z/OS specific actions during installation) can be defined in the package on predefined place
 
