@@ -98,19 +98,27 @@ One possible approach to SMP/E installation is to take the files that are instal
  
 ## Proposal
 
-The main idea is to use SMP/E only for one thing - trusted distribution of "packages" to z/OS. By "package", we mean a package in a format that is platform independent, for example, an NPM package. The goal is to base the packaging on tools that are proven in more complex use cases. 
+The main idea is to use SMP/E only for one thing - trusted distribution of "packages" to z/OS. By "package", we mean a package in a format that is platform independent, for example, a PAX or NPM package. 
+
+The first goal is to base the packaging on tools that are proven in more complex use cases. 
 
 The second goal is to make installation in the development environment, on and off z/OS, on a workstation. Running all components on PC requires a lot of understanding of how each component works and is configured and is the layout of files is different from Zowe installation on z/OS. Replacing a single component on z/OS without reinstalling full Zowe requires a lot of knowledge too and differs for each component. Using standard packaging will help address these complexities and inconsistencies. 
 
 - Each component of Zowe is packaged using an existing package manager (for example Yarn - https://yarnpkg.com/ or Npm - https://www.npmjs.com/package/npm) that can run on z/OS and on other platforms (it limits us to Java or Node.js, possibly Bash). We assume that Npm is chosen in examples of the document
 - The Zowe on z/OS is a set of Zowe packages and their dependencies
-- The installation (laying the files down a file system) is done by the "package manager" which checks dependencies and installs packages from a repository of the packages (npmjs.com, Zowe Artifactory, a directory on zFS from SMP/E installation)
+- The installation (laying the files down a file system) is done by the "package manager" which checks dependencies and installs packages from a repository of the packages (npmjs.com, Zowe Artifactory)
   - The command for Yarn to install all dependencies `yarn install --offline --production --cache-folder <package-repository>`
-- Any installation can be updated by new package(s) that can come from any source
+- Any installation can be technically updated by new package(s) that can come from any source
   - Using `npm install package-path-or-specification` (see https://docs.npmjs.com/cli/install)
 - Zowe packages that do not require z/OS can be running on any platform that has the Java and Node.js prereqs (for example Windows, macOS, Linux, Docker)
-- The SMP/E packaging packages the Zowe packages (archives) as SMP/E elements together with an "installation wrapper" that installs the packages using the package manager
-  - The wrapper checks the prereqs (Node.js), bootstraps the package manager, extracts the package specifications `package.json` and `package-lock.json` and starts the installation by running `npm install`
+- There are two options how this can be used with SMP/E:
+   1. The SMP/E distributes PAX archives that packages the contents (files, data sets) installed by the package manager
+       - No package manager is required on z/OS
+       - The result is same as it would be installed by the package manager
+       - It is technically updatable by the package manager (for development purposes) but SMP/E installation should be updated only using PTFs
+       - This is option will be used since it does not have any additional dependencies and keeps all the benefits for development use cases
+   2. The SMP/E distributes the Zowe packages (archives) as SMP/E elements together with an "installation wrapper" that installs the packages using the package manager
+       - The wrapper checks the prereqs (Node.js), bootstraps the package manager, extracts the package specifications `package.json` and `package-lock.json` and starts the installation by running `npm install`
 - The z/OS specific packages (e.g. `zowe-zss`) will have the `os` set in package JSON to be the one for z/OS
 - The configuration scripts are just another package that can be updated via the package manager (they will be in `zowe-config` package which will be dependent on other packages - e.g. `zowe-api-mediation` or `zowe-api-mediation-config`)
 
@@ -179,6 +187,4 @@ The package manager can be used to install components that do not require z/OS o
 
 #### Disadvantages
 
-- Another dependency that needs to be supported
-- Mainframe specific thing will have to be done on top of the package manager
-- Not easy to do quick hacks
+- Not easy to do quick hacks (e.g. update files installed by another component)

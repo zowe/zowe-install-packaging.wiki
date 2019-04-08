@@ -1,0 +1,145 @@
+@startuml Packaging
+!define Component rectangle #lightgreen
+!define Package rectangle #yellow
+!define mFile rectangle #orange
+!define mDirectory rectangle #Salmon 
+!define Element rectangle #LightGoldenRodYellow
+
+package "Zowe Components" as zoweComponents {
+    Component "Zowe z/OS" as zowe
+    Component "API Mediation Layer" as apiml
+    Component "Zowe Certificate Management" as cm
+    Component "API Gateway" as gateway
+    Component "Discovery" as discovery
+    Component "API Catalog" as catalog
+    Component "Zowe Application Framework" as zaf
+    Component "..." as zafComponents
+    Component "z/OS Services" as zosServices
+    Component "Data Sets API Server" as datasetsApi
+    Component "Explorer MVS" as explorerMvs
+    Component "..." as zosComponents
+    Component "Configuration" as config
+}
+
+note top of zoweComponents: Each Zowe project can result in one or more NPM packages
+
+package "Zowe Artificatory with NPM Packages" as artifactory {
+    Package "zowe-zos-1.0.0.tgz" as pZowe
+    Package "zowe-api-mediation-1.0.0.tgz" as pApiml
+    Package "zowe-api-gateway-1.0.0.tgz" as pGateway
+    Package "zowe-api-discovery-1.0.0.tgz" as pDiscovery
+    Package "zowe-api-catalog-1.0.0.tgz" as pCatalog
+    Package "zowe-api-cm-1.0.0.tgz" as pCm
+}
+
+note top of artifactory: Development and released versions of these packages are published to Artificatory or public package repository
+
+package "SMP/E Target File System" as smpeTarget {
+    package "/packages" as runtimePackages {
+        mFile "zowe-zos-1.0.0.tgz" as rZowe
+        mFile "zowe-api-mediation-1.0.0.tgz" as rApiml
+        mFile "zowe-api-gateway-1.0.0.tgz" as rGateway
+        mFile "zowe-api-discovery-1.0.0.tgz" as rDiscovery
+        mFile "zowe-api-catalog-1.0.0.tgz" as rCatalog
+        mFile "zowe-api-cm-1.0.0.tgz" as rCm
+    }
+
+    package "/install" as installScripts {
+        mFile "zowe-install.sh"
+    }
+}
+
+note left of smpeTarget: The wrapper zowe-install.sh calls package manager to install the packages\nfrom offline repository in the SMP/E target filesystem
+
+package "Runtime" as runtime {
+    package "Runtime File System" {
+    package "/modules" as modules {
+        package "/api-mediation" as dApiml {
+            package "/bin" {
+                mFile "gateway-service.jar"
+            }
+            package "/template" {
+                mFile "gateway-service.sh"
+            }
+        }
+        package "..." {
+            rectangle "Files from installed packages (installed by Npm)"
+        }
+    }
+    mFile "zowe-config.sh"
+    mFile "package.json"
+    mFile "package-lock.json"
+    }
+
+    mFile LOADLIB
+    mFile SAMPLIB
+    
+}
+
+note bottom of runtime: Installed artifacts needed to start the Zowe\n(excluding configuration and user data)\nSame result can be achived by installing from online repository
+ 
+package "Non-SMP/E PAX file" as paxFile {
+    rectangle "Packages and installation scripts packaged into one PAX file"
+}
+
+package "SMP/E packaging" as smpe {
+    package "FMID AZWE001" { 
+        Element ZWEZOS
+        Element ZWEACM
+        Element ZWEAGW
+        Element ZWEADS
+        Element ZWEAAC
+    }
+}
+
+note top of smpe: SMP/E package and non-SMP/E PAX file are created from released packages in Zowe Artifactory\nThey both distribute NPM packages to zFS without need to online access to NPM
+
+package "Configured Instance File System" as instance {
+    mDirectory "/runtime" as runtimeLink
+    package "/api-mediation" {
+        mDirectory "/api-defs"
+        mDirectory "/bin" as apimlBin
+        mDirectory "/keystore"
+    }
+    mDirectory "/config"
+    mDirectory "/bin" as zoweBin
+    mDirectory "/jcls"
+    mDirectory "/apps"
+}
+
+note bottom of instance: Configuration of a running instance and user data\nConnected 
+
+zowe -down-> apiml
+zowe -down-> zaf
+zowe -down-> zosServices
+zowe -down-> config 
+apiml -down-> cm
+apiml -down-> gateway
+apiml -down-> discovery
+apiml -down-> catalog
+zosServices -down-> explorerMvs
+zosServices -down-> datasetsApi
+zosServices -down-> zosComponents
+zaf -down-> zafComponents
+zosServices -.left.-> apiml
+zosServices -.left.-> zaf
+
+zowe -..-> pZowe
+pZowe -..-> rZowe
+artifactory -.down.-> runtimePackages
+artifactory -.down.-> runtime
+artifactory -..-> smpe
+artifactory -..-> paxFile
+zoweComponents -..-> artifactory
+paxFile -.down.-> runtimePackages
+smpe -.down.-> runtimePackages
+
+gateway -..-> pGateway
+pGateway -..-> rGateway
+pGateway -..-> ZWEAGW
+ZWEAGW -..-> rGateway
+
+rApiml -..-> dApiml
+
+runtimeLink --> runtime
+@enduml

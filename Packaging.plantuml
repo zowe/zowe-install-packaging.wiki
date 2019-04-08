@@ -2,13 +2,14 @@
 !define Component rectangle #lightgreen
 !define Package rectangle #yellow
 !define mFile rectangle #orange
+!define mDataset rectangle #OrangeRed
 !define mDirectory rectangle #Salmon 
 !define Element rectangle #LightGoldenRodYellow
 
-package "Npm packages" as npmPackages {
+package "Zowe Components" as zoweComponents {
     Component "Zowe z/OS" as zowe
     Component "API Mediation Layer" as apiml
-    Component "Certificate Manager" as cm
+    Component "Zowe Certificate Management" as cm
     Component "API Gateway" as gateway
     Component "Discovery" as discovery
     Component "API Catalog" as catalog
@@ -19,46 +20,28 @@ package "Npm packages" as npmPackages {
     Component "Explorer MVS" as explorerMvs
     Component "..." as zosComponents
     Component "Configuration" as config
-    Component ""a Npm package"" as package
 }
 
-note top of npmPackages: Each Zowe project can result in one or more NPM packages
+note top of zoweComponents: Each Zowe project can result in one or more NPM packages
 
-package "Zowe Artificatory" as artifactory {
+package "Zowe Artificatory with NPM Packages" as artifactory {
     Package "zowe-zos-1.0.0.tgz" as pZowe
     Package "zowe-api-mediation-1.0.0.tgz" as pApiml
-    Package "zowe-api-gateway-1.0.0.tgz" as pGateway
-    Package "zowe-api-discovery-1.0.0.tgz" as pDiscovery
-    Package "zowe-api-catalog-1.0.0.tgz" as pCatalog
-    Package "zowe-api-cm-1.0.0.tgz" as pCm
+    Package "zowe-desktop-1.0.0.tgz" as pDesktop
+    Package "zowe-services-1.0.0.tgz" as pServices
+    Package "zowe-config-1.0.0.tgz" as pConfig
 }
 
 note top of artifactory: Development and released versions of these packages are published to Artificatory or public package repository
 
-package "SMP/E Target File System" as smpeTarget {
-    package "/packages" as runtimePackages {
-        mFile "zowe-zos-1.0.0.tgz" as rZowe
-        mFile "zowe-api-mediation-1.0.0.tgz" as rApiml
-        mFile "zowe-api-gateway-1.0.0.tgz" as rGateway
-        mFile "zowe-api-discovery-1.0.0.tgz" as rDiscovery
-        mFile "zowe-api-catalog-1.0.0.tgz" as rCatalog
-        mFile "zowe-api-cm-1.0.0.tgz" as rCm
-    }
+note top of paxFile: The wrapper zowe-install.sh calls package manager to install the packages\nfrom offline repository extracted from PAX file
 
-    package "/install" as installScripts {
-        mFile "zowe-install.sh"
-    }
-}
-
-note left of smpeTarget: The wrapper zowe-install.sh calls package manager to install the packages\nfrom offline repository in the SMP/E target filesystem
-
-package "Runtime File System" as runtime {
+package "Runtime - SMP/E Target Zone - /usr/lpp/zowe/v1" as runtime {
+    package "Runtime File System" {
     package "/modules" as modules {
         package "/api-mediation" as dApiml {
             package "/bin" {
                 mFile "gateway-service.jar"
-            }
-            package "/template" {
                 mFile "gateway-service.sh"
             }
         }
@@ -66,43 +49,53 @@ package "Runtime File System" as runtime {
             rectangle "Files from installed packages (installed by Npm)"
         }
     }
-    
+    mFile "zowe-config.sh"
     mFile "package.json"
     mFile "package-lock.json"
+    }
+
+    mDataset LOADLIB
+    mDataset SAMPLIB
 }
 
-note bottom of runtime: Installed artifacts needed to start the Zowe\n(excluding configuration and user data)\nSame result can be achived by installing from online repository
+note top of runtime: Installed artifacts needed to start the Zowe\n(excluding configuration and user data)\nSame result can be achived by installing:\n1. SMP/E install\n2. NPM online install\n3. NPM install from non-SMP/E PAX file
+
  
 package "Non-SMP/E PAX file" as paxFile {
     rectangle "Packages and installation scripts packaged into one PAX file"
+    mFile "zowe-install.sh"
 }
 
 package "SMP/E packaging" as smpe {
-    package "FMID ZWE100" { 
-        Element ZWEZOS
-        Element ZWEACM
-        Element ZWEAGW
-        Element ZWEADS
-        Element ZWEAAC
+    package "FMID AZWE001" { 
+        Element "ZWEZOS\nzowe-zos.pax"
+        Element "ZWEAML\nzowe-api-mediaiton.pax" as sApiml
+        Element "ZWEDTP\nzowe-desktop.pax" 
+        Element "ZWESER\nzowe-services.pax"
+        Element "ZWECON\nzowe-config.pax"
+        Element "ZWE..."
     }
 }
 
-note top of smpe: SMP/E package and non-SMP/E PAX file are created from released packages in Zowe Artifactory\nThey both distribute NPM packages to zFS without need to online access to NPM
+note top of smpe: SMP/E elements are created from NPM installed files and data set from released artifacts
+' and non-SMP/E PAX file are created from released packages in Zowe Artifactory\nThey both distribute NPM packages to zFS without need to online access to NPM
 
 package "Configured Instance File System" as instance {
-    mDirectory "/runtime" as runtimeLink
-    package "/api-mediation" {
-        mDirectory "/api-defs"
-        mDirectory "/bin" as apimlBin
-        mDirectory "/keystore"
+    package "/var/lpp/zowe/instance" {
+        package "/api-mediation" {
+            mDirectory "/api-defs"
+            mDirectory "/keystore"
+        }
+        package "/other-module" {
+            mFile "file"
+        }
+        mDirectory "/config"
     }
-    mDirectory "/config"
-    mDirectory "/bin" as zoweBin
-    mDirectory "/jcls"
-    mDirectory "/apps"
+
+    mDataset "confHlq.PARMLIB"
 }
 
-note bottom of instance: Configuration of a running instance and user data\nConnected 
+note bottom of instance: Configuration of a running instance and user data\nConnected to a runtime via configuration parameters
 
 zowe -down-> apiml
 zowe -down-> zaf
@@ -120,21 +113,15 @@ zosServices -.left.-> apiml
 zosServices -.left.-> zaf
 
 zowe -..-> pZowe
-pZowe -..-> rZowe
-artifactory -.down.-> runtimePackages
 artifactory -.down.-> runtime
-artifactory -..-> smpe
 artifactory -..-> paxFile
-npmPackages -..-> artifactory
-paxFile -.down.-> runtimePackages
-smpe -.down.-> runtimePackages
+zoweComponents -..-> artifactory
 
-gateway -..-> pGateway
-pGateway -..-> rGateway
-pGateway -..-> ZWEAGW
-ZWEAGW -..-> rGateway
+apiml -..-> pApiml
+pApiml -..-> dApiml
+dApiml <-.up.-> sApiml
+smpe <-..-> runtime
 
-rApiml -..-> dApiml
+instance -up-> runtime
 
-runtimeLink --> runtime
 @enduml
