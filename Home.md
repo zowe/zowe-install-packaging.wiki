@@ -8,4 +8,5 @@ A number of folks are running into problems with installing Zowe.  This covers t
 Expected Timeline to Deliver:
 
 "Tech-preview" end of May as a separate downloadable
+
 Roll out updated SMP/e in June (pending feedback from community)
