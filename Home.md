@@ -5,7 +5,7 @@ A number of folks are running into problems with installing Zowe.  This covers t
 - [Install Experience As Is](https://github.com/zowe/zowe-install-packaging/wiki/Install-Experience-As-Is) 
 - [Install Experience To Be](https://github.com/zowe/zowe-install-packaging/wiki/Install-Experience-To-Be) 
 
-Expected Timeline to Deliver:
+## Expected Timeline to Deliver:
 
 "Tech-preview" end of May as a separate downloadable
 
