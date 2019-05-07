@@ -27,3 +27,10 @@ When delivering changes back they should not be put directly into ```staging/cup
 ```git checkout -b Joe_Cupids```   
 Any changes that you make with your local files in zowe-install-packaging directory will be held locally on your PC.  To get these set back to the github.com/zowe repository you should do a ```git push```.   The first time you do this you will need to name the remote repository
 ```git push --set-upstream origin Joe_Cupids```
+
+Changes to any local files will not be committed by default and need to be staged for commit.  You can see the files you have modified using ```git status```.  Files in red are modified but not staged for delivery.  To add files to be committed use ```git add .``` for all files, or a specific file or path.  ```git status``` will now show them in green as ready to be committed.
+
+```git commit -s -m "Signed off by Bob Fisher"``` is needed to commit these to the branch (the signed off is required by zowe to make sure that work is signed off by the developer (where Bob Fisher is fictious - use your real name here)
+
+```git push``` will then push changes from the local branch to the remote branch.  From there a pull request can be made.
+
