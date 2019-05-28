@@ -3,4 +3,4 @@
 - [Install Wiki To Be](https://github.com/zowe/zowe-install-packaging/wiki/Install-Experience-To-Be)
   - [Enterprise Installer SMP/E](https://github.com/zowe/zowe-install-packaging/issues/414)
   - [Separate runtime and instance data](Separate-runtime-and-instance-data)
-  - [Packaging of Zowe on z/OS](Packaging-of-Zowe-on-zos)
+  - [Packaging of Zowe on z/OS](Packaging-of-Zowe-on-server)
