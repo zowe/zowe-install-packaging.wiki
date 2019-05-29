@@ -160,7 +160,7 @@ Any instance of Zowe can be updated by new packages from any source including pa
 
 The package manager can be used to install components that do not require z/OS on any platform that supports the package manager and the required platform (Java, Node.js). The installation is the same, distribute the packages somehow and then use the package manager.
 
-# Configuration
+#### Configuration
 
 - Additional actions (`config` and `zos-config` for configuration actions) will be added as scripts in `bin` directory of each package
 - They will be called by `zowe-config.json` that will obtain the list of packages from the package manager and call these actions if present
@@ -188,3 +188,44 @@ The package manager can be used to install components that do not require z/OS o
 #### Disadvantages
 
 - Not easy to do quick hacks (e.g. update files installed by another component)
+
+#### Zowe Server Directory Structure
+
+The modular approach requires more rigid directory structure.
+
+The runtime (read-only binaries, scripts, and resources) is:
+
+- `bin` - scripts of the server to configure, start, and other actions. Scripts that the instance directory as the argument
+- `modules` (symlink to  `node_modules`) - installed components
+  - internal structure of modules is not prescribed
+  - the required scripts are `bin/start.sh` and `bin/config.sh` that are called by `zowe-server` configuration and startup scripts
+  - it is recommended to have `bin` for scripts and JARs, and `config` for the `application.yml` file that ties the Zowe environment variables to the Spring Configuration in case of Java Spring Boot applications
+- `resources` - non-executable and read-only data (e.g. templates)
+
+The instance:
+
+- `config` - the configuration parameters
+- a directory for each component that requires some data
+  - components are expected to manage a zFS file-system for large data
+- additional directories for shared data (e.g. keystore)
+
+### Prototype
+
+The `zowe/sample-spring-boot-api-service` GitHub repository contains a prototype with few components:
+
+1. `zowe-server` - depends on all server components
+2. `zowe-fake-cm` - fake certificate management
+3. `zowe-sample-spring-boot-api-service` - a service (depends on `zowe-fake-cm`)
+
+Commands to install, configure, and start the prototype:
+
+    git clone https://github.com/zowe/sample-spring-boot-api-service.git
+    cd sample-spring-boot-api-service/
+    git checkout compoments-prototype
+    cd zowe-server
+    npm install  
+    bin/zowe-config.sh instance
+    bin/zowe-start.sh instance
+
+This installs the prototype server with fake CM and a sample service.
+Then it is configured and started.s
