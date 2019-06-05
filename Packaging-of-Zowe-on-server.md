@@ -209,6 +209,18 @@ The instance:
   - components are expected to manage a zFS file-system for large data
 - additional directories for shared data (e.g. keystore)
 
+#### Predefined Actions
+
+The package provides actions that can be invoked by the Zowe installation, update, configuration, and start-up scripts.
+
+The actions are created as z/OS compatible Bash scripts in `bin/` directory:
+
+- `bin/config.sh` - executed during configuration process. This script needs to configure the component in Zowe new instance. All dependencies are already configured before this script is executed.
+- `bin/start.sh` - executed during the Zowe server start up. All dependencies are are already starting.
+
+The shell scripts can call other programs but they have to make sure that the environment is initialized for them.
+We can expect that JAVA_HOME is configured provided by the user in the configuration file and expect that Java will be there. Node.js can be used by components that require Node.js.
+
 ### Prototype
 
 The `zowe/sample-spring-boot-api-service` GitHub repository contains a prototype with few components:
