@@ -244,9 +244,28 @@ Then it is configured and started.
 
 #### Feedback
 
-- The scripts can be grouped to one (zowe-server.sh) with subcommmands (init, config, start)
+- The scripts can be grouped to one (zowe-server.sh) with subcommmands (`init`, `config`, `start`)
 - The parameter is not the instance directory but a configuration parameter file or member (files need to be supported for other platforms than z/OS)
-- The actions provided by compoments will be in z/OS shell (Bash compatible) and they can call Java for more complex logic
-- Start command can use preconfigured script to avoid complex resolution
-- Configuration parameters are distincts from user data and preferences. They are for system programmer to make Zowe Server running not to configure features
-- init command creates configuration file with default values and necessary interactive questions
+- The actions provided by components will be in z/OS shell (Bash compatible) and they can call Java for more complex logic
+- Start command can use pre-configured script to avoid complex resolution
+- Configuration parameters are distinct from user data and preferences. They are for system programmer to make Zowe Server running not to configure features
+- `init` command creates configuration file with default values and necessary interactive questions
+
+#### Examples (not implemented)
+
+Developer wants to run Zowe Server on workstation:
+
+    npm install -g @zowe/zowe-server
+    zowe-server init  
+    zowe-server config configuration_file.env
+    zowe-server start configuration_file.env
+
+Developer wants to install a subset of Zowe components:
+
+    git clone https://github.com/zowe/zowe-server.git
+    cd zowe-server
+    code package.json  # edit and update the dependencies
+    npm install  
+    bin/zowe-server.sh init
+    bin/zowe-server.sh config configuration_file.env
+    bin/zowe-server.sh start configuration_file.env
