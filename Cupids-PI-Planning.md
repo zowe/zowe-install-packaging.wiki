@@ -5,7 +5,8 @@
 ## Epics
 
 [Launch Zowe with configuration data running in a workspace directory](https://github.com/zowe/zowe-install-packaging/issues/433)
-Update conformance program and work with existing extenders   
+
+[Update conformance program and work with existing extenders](https://github.com/zowe/zowe-install-packaging/issues/656)
 
 [SMP/E packaging build able to create PTFS from a convenience build](https://github.com/zowe/zowe-smpe-packaging/issues/25)   
 
