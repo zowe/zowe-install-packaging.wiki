@@ -1,3 +1,7 @@
+# Cupids work in progress and being planned
+
+- [PI Planning items] (https://github.com/zowe/zowe-install-packaging/wiki/Cupids-PI-Planning)
+
 # Install Problems / Issues
 
 A number of folks are running into problems with installing Zowe.  This covers the install experience, docs, troubleshooting, ...  To help with this we're creating an effort to address this that is cross squad, and a wiki to collect and track these. 
