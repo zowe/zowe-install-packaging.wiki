@@ -1,6 +1,8 @@
 # Cupids work in progress and being planned
 
-- [PI Planning items] (https://github.com/zowe/zowe-install-packaging/wiki/Cupids-PI-Planning)
+- [PI Planning items](https://github.com/zowe/zowe-install-packaging/wiki/Cupids-PI-Planning)
+
+- [519 MVS Artifacts](https://github.com/zowe/zowe-install-packaging/wiki/Spec-for-MVS-artifacts---git-issue-519)
 
 # Install Problems / Issues
 
