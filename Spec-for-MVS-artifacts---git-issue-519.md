@@ -4,9 +4,27 @@ Add the following lines to zowe-install.yaml
 ```
 install:    
   # High Level Qualifier of SZWE* data sets  
-  # default {userid}.ZWE{zowe_version} 
-  hlq=
+  hlq={userid}.ZWE{zowe_version} 
 ```
+When `zowe-instal.sh -I` is run the installer should
+1. Check/create two data sets.  One for the load library, one for the SAMPLIB content
+2. Stick content into the two =
+
+```
+{hlq}.SZWEAUTH
+     ZWESIS01          
+{hlq}.SZWESAMPE
+     ZWESECUR   (this is in stagings/cupids branch)
+     ZWESISPRG
+     ZWESIP00   (parmlib for x-mem)
+     ZWESISCH
+     ZWESISTC   (proc for x-mem)
+     ZOWESVR    (this should be our proclib)
+```
+
+DONE !
+
+At configure time these are updated and 
 
 ```# Data sets that Zowe will be configured into      
  datasets: 
@@ -21,17 +39,7 @@ install:
   jcllib=
 ```
 
-This then results in the following files being installed into Data Sets
-```
-{hlq}.SZWEAUTH
-     ZWESIS01
-{hlq}.SZWESAMPE
-     ZWESECUR
-     ZWESISPRG
-     ZWESIP00
-     ZWESISCH
-     ZWESISTC
-```
+
 and 
 
 ```
