@@ -8,6 +8,6 @@
 
 [Update conformance program and work with existing extenders](https://github.com/zowe/zowe-install-packaging/issues/656)
 
-[SMP/E packaging build able to create PTFS from a convenience build](https://github.com/zowe/zowe-smpe-packaging/issues/25)   
+[SMP/E packaging build able to create PTFS from a convenience build](https://github.com/zowe/zowe-install-packaging/issues/759)   
 
 [Deliver SMP/E FMID on IBM Shop Z](https://github.com/zowe/zowe-smpe-packaging/issues/26)
