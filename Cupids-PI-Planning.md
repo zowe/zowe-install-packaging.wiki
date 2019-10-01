@@ -10,4 +10,4 @@
 
 [SMP/E packaging build able to create PTFS from a convenience build](https://github.com/zowe/zowe-install-packaging/issues/759)   
 
-[Deliver SMP/E FMID on IBM Shop Z](https://github.com/zowe/zowe-smpe-packaging/issues/26)
+[Deliver SMP/E FMID on IBM Shop Z](https://github.com/zowe/zowe-install-packaging/issues/760)
