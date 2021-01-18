@@ -9,3 +9,6 @@
   - [Separate runtime and instance data](Separate-runtime-and-instance-data)
   - [Packaging of Zowe on z/OS](Packaging-of-Zowe-on-server)
   - [Spec for MVS artifact creation during install](https://github.com/zowe/zowe-install-packaging/wiki/Spec-for-MVS-artifacts---git-issue-519)
+
+### How To
+* [[Configure z/OSMF HA for Zowe in Sysplex]]
