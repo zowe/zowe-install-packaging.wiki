@@ -4,8 +4,11 @@ We configure z/OSMF HA in Hot Standby mode to ensure availability of REST servic
 - Each system uses a different IZUPRMxx member.
 - _AUTOSTART_GROUP_, more than one z/OSMF server (independent z/OSMF instances) is to be autostarted in a Sysplex. For instance, System A will autostart a server and similarly, System B will autostart the second z/OSMF server.
   - z/OSMF has a default autostart group (IZUDFLT) which is used in monoplex or single z/OS image. To have more z/OSMF servers autostarted in a Sysplex, we must associate each server and the systems it serves with a unique autostart group name. For example, AUTOSTART_GROUP('IZUDFLA') for System A and AUTOSTART_GROUP('IZUDFLB') for System B
-- _AUTOSTART(LOCAL)_ should be used by all z/OSMF instances 
-- _USER_DIR_, each instance uses a shared file system with a unique mount point for each AUTOSTART group that be automatically started. For example, /global/zosmf/zosmfa and /global/zosmf/zosmfb
+- _AUTOSTART(LOCAL)_ should be used by all z/OSMF instances.
 - _HOSTNAME_, the DVIPA address will be used as the z/OSMF host name for all instances.
-- _HTTP_SSL_PORT_, all instances are listening on the same port.
+- _HTTP_SSL_PORT_, all servers are listening on the same port.
+- _KEYRING_NAME_, all servers should use the same key ring such as IZUKeyring.IZUDFLT.
+- _SERVER_PROC_, each z/OSMF server will use the different started procedure. For example IZUSVRA and IZUSVRB
 - 
+- _USER_DIR_, each instance uses a shared file system with a unique mount point for each AUTOSTART group that be automatically started. For example, /global/zosmf/zosmfa and /global/zosmf/zosmfb
+
