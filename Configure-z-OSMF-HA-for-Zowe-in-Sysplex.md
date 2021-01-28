@@ -1,7 +1,10 @@
 z/OSMF HA should be configured in Hot Standby mode to ensure availability of REST services. The goal of this configuration is to ensure that one z/OSMF server is always available to provide the REST services. It means that there should be at least one backup (hot-standby) server and a preferred target server. Both targets are active, and both z/OSMF servers are bound to the DVIPA. So, preferred z/OSMF server receives all new incoming requests. If it fails or the system becomes down, new requests are routed to the backup (hot-standby) server. In this mode, the distributing DVIPA does not perform load balancing of requests across multiple systems.
 
-### Setting up security
+### Sysplex environment requirements
 - The SAF database is to be shared between multiple systems, the device on which the SAF database resides must be shared. TSO RVARY command will show you if SAF database is in DATA SHARING MODE.
+
+### Setting up security
+- 
 - If it is a first-time z/OSMF setup, please follow the link below to create z/OSMF nucleus on your system:
 https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua300/izulite_CreateTheNucleus.htm
   - z/OSMF security authorizations will be used by all z/OSMF servers across multiple systems.
