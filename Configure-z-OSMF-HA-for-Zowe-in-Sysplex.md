@@ -4,7 +4,8 @@ z/OSMF HA should be configured in Hot Standby mode to ensure availability of RES
 - The SAF database is to be shared between multiple systems, the device on which the SAF database resides must be shared. TSO RVARY command will show you if SAF database is in DATA SHARING MODE.
 - If it is a first-time z/OSMF setup, please follow the link below to create z/OSMF nucleus on your system:
 https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua300/izulite_CreateTheNucleus.htm
-- z/OSMF security authorizations (Security profiles for the z/OSMF nucleus) will be used by all z/OSMF servers across  
+- z/OSMF security authorizations will be used by all z/OSMF servers across multiple systems.
+- The different STARTED profiles can be defined for z/OSMF servers.
 
 ### The requirements of z/OSMF HA parmlib member in Sysplex
 - Each system uses a different IZUPRMxx member. For example IZUPRM0A and IZUPRM0B
@@ -14,8 +15,8 @@ https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua30
 - _HOSTNAME_, the DVIPA address will be used as the z/OSMF host name for all instances.
 - _HTTP_SSL_PORT_, all servers are listening on the same port.
 - _KEYRING_NAME_, all servers should use the same key ring such as IZUKeyring.IZUDFLT.
-- _SERVER_PROC_, each z/OSMF server will use the different started procedure. For example IZUSVRA and IZUSVRB
-- _ANGEL_PROC_, they can use the same the z/OSMF angel started procedure such as IZUANG1.
+- _SERVER_PROC_, each z/OSMF server can use the different started procedure. For example IZUSVRA and IZUSVRB
+- _ANGEL_PROC_, all z/OSMF servers can connect to the same z/OSMF angel process such as IZUANG1.
 - _SAF_PREFIX_, they should use the same SAF profile prefix such as IZUDFLT.
 - _USER_DIR_, each instance uses a shared file system with a unique mount point for each AUTOSTART group that be automatically started. For example, /global/zosmf/zosmfa and /global/zosmf/zosmfb
 
