@@ -43,6 +43,7 @@ The following DVIPA configuration ensures the availability of z/OSMF for Hot-Sta
      x.x.x.B  BACKUP                                         
  ENDVIPADYNAMIC
 ```
-x.x.x.A is SYSA's IP Address
-x.x.x.B is SYSB's IP Address
-x.x.x.V is DVIPA
+Note:
+- x.x.x.A is SYSA's IP Address
+- x.x.x.B is SYSB's IP Address
+- x.x.x.V is DVIPA
