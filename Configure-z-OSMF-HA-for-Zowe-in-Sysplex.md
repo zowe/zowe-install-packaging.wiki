@@ -30,18 +30,19 @@ https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua30
 ### TCP/IP definitions for Sysplex Distributor
 The following DVIPA configuration ensures the availability of z/OSMF for Hot-Standby. Suppose, for example, that you have a Sysplex of two systems: A, B:
 1. Enable dynamic XCF on each host:
-IPCONFIG SYSPLEXROUTING DYNAMICXCF x.x.x.A 255.255.255.0 1 for SYSA
-IPCONFIG SYSPLEXROUTING DYNAMICXCF x.x.x.B 255.255.255.0 1 for SYSB
+- `IPCONFIG SYSPLEXROUTING DYNAMICXCF x.x.x.A 255.255.255.0 1 for SYSA`
+- `IPCONFIG SYSPLEXROUTING DYNAMICXCF x.x.x.B 255.255.255.0 1 for SYSB`
 
 2. Define a dynamic VIPA (DVIPA) for both systems:
-
-VIPADYNAMIC                                                      
+```
+   VIPADYNAMIC                                                      
   VIPADEFINE  255.255.255.0 x.x.x.V
   VIPADISTRIBUTE DEFINE DISTM HOTSTANDBY x.x.x.V 
      PORT 443 DESTIP
         x.x.x.A  PREFERRED 
         x.x.x.B  BACKUP                                         
-ENDVIPADYNAMIC
+   ENDVIPADYNAMIC
+```
 x.x.x.A is SYSA's IP Address
 x.x.x.B is SYSB's IP Address
 x.x.x.V is DVIPA
