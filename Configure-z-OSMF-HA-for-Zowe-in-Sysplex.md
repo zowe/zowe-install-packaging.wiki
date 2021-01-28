@@ -4,6 +4,7 @@ z/OSMF HA should be configured in Hot Standby mode to ensure availability of RES
 - The SAF database is to be shared between multiple systems, the device on which the SAF database resides must be shared. **`TSO RVARY`** command will show you if SAF database is in **DATA SHARING MODE**.
 - Shared File System environment https://www.ibm.com/support/knowledgecenter/en/SSLTBW_2.4.0/com.ibm.zos.v2r4.bpxb200/uxsys.htm
 - JESPLEX/JES2 Multi-Access Spool (MAS) environment
+- TCP/IP availability by Sysplex Distributor (DVIPA)
 
 ### Setting up z/OSMF nucleus
 - If it is a first-time z/OSMF setup, please follow the link below to create z/OSMF nucleus on your system:
