@@ -27,3 +27,5 @@ https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua30
 - _SAF_PREFIX_, they should use the same SAF profile prefix such as IZUDFLT.
 - _USER_DIR_, each instance uses a shared file system with a unique mount point for each AUTOSTART group that be automatically started. For example, /global/zosmf/zosmfa and /global/zosmf/zosmfb
 
+### TCP/IP definitions for Sysplex Distributor
+- 
