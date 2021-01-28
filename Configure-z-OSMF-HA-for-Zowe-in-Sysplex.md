@@ -44,6 +44,6 @@ The following DVIPA configuration ensures the availability of z/OSMF for Hot-Sta
  ENDVIPADYNAMIC
 ```
 Note:
-- x.x.x.A is SYSA's IP Address
-- x.x.x.B is SYSB's IP Address
-- x.x.x.V is DVIPA
+- x.x.x.A , the home address for SYSA
+- x.x.x.B , the home address for SYSB
+- x.x.x.V , Dynamic VIP Address
