@@ -12,3 +12,4 @@
 
 ### How To
 * [[Configure z/OSMF HA for Zowe in Sysplex]]
+* [[JSON Web Token support in Sysplex]]
