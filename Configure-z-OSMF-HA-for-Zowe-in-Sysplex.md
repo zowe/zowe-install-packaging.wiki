@@ -55,3 +55,12 @@ Both z/OSMF servers are bound to the DVIPA x.x.x.V. With both z/OS systems activ
 
 If AUTOSWITCHBACK option is in place, the new TSO REST API or Console REST API requests might fail if you have already a TSO address space or an Extended MCS console established/created on SYSB (in other TSO/E address space). This issue happens because REST Console API and REST TSO API are stateful, and intend to reuse undercover TSO address space and EMCS console for same user.
 Coding NOAUTOSWITCHBACK option in VIPADISTRIBUTE statement might resolve this issue. NOAUTOSWITCHBACK specifies that you do not want the distributor to switch back to the preferred target when it becomes available.
+```
+VIPADYNAMIC                                                      
+  VIPADEFINE  255.255.255.0 x.x.x.V
+  VIPADISTRIBUTE DEFINE DISTM HOTSTANDBY NOAUTOSWITCHBACK x.x.x.V 
+     PORT 443 DESTIP
+        x.x.x.A  PREFERRED 
+        x.x.x.B  BACKUP                                         
+ENDVIPADYNAMIC
+```
