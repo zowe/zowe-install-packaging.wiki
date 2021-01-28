@@ -5,6 +5,7 @@ z/OSMF HA should be configured in Hot Standby mode to ensure availability of RES
 - Shared File System environment https://www.ibm.com/support/knowledgecenter/en/SSLTBW_2.4.0/com.ibm.zos.v2r4.bpxb200/uxsys.htm
 - JESPLEX/JES2 Multi-Access Spool (MAS) environment
 - TCP/IP availability by Sysplex Distributor (DVIPA)
+- Extended MCS console (EMCS)
 
 ### Setting up z/OSMF nucleus
 - If it is a first-time z/OSMF setup, please follow the link below to create z/OSMF nucleus on your system:
