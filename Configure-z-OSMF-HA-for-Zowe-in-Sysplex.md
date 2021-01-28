@@ -52,5 +52,6 @@ Note:
 
 The VIPADISTRIBUTE statement with PREFERRED and BACKUP settings is used to enable automatic dynamic VIPA takeover to occur, if needed.
 Both z/OSMF servers are bound to the DVIPA x.x.x.V. With both z/OS systems active in the Sysplex, the preferred z/OSMF server, SYSA receives all new incoming requests. If the SYSA fails, new work requests for z/OSMF are routed to the server on SYSB. When SYSA resumes normal operations, new work requests for z/OSMF are routed to SYSA again. This behavior occurs because AUTOSWITCHBACK option of VIPADISTRIBUTE statement is in effect by default.
-If AUTOSWITCHBACK option is in place, the new TSO REST API or Console REST API requests might fail if you have already a TSO address space or an Extended MCS console established/created on SYSB (in other TSO/E address space). This issue happens because REST Console API and REST TSO API are stateful, and intend to reuse undercover TSO address space and EMCS console for same user.
 
+If AUTOSWITCHBACK option is in place, the new TSO REST API or Console REST API requests might fail if you have already a TSO address space or an Extended MCS console established/created on SYSB (in other TSO/E address space). This issue happens because REST Console API and REST TSO API are stateful, and intend to reuse undercover TSO address space and EMCS console for same user.
+Coding NOAUTOSWITCHBACK option in VIPADISTRIBUTE statement might resolve this issue. NOAUTOSWITCHBACK specifies that you do not want the distributor to switch back to the preferred target when it becomes available.
