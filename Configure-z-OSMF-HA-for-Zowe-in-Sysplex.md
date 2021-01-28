@@ -2,9 +2,9 @@ z/OSMF HA should be configured in Hot Standby mode to ensure availability of RES
 
 ### Setting up security
 - The SAF database is to be shared between multiple systems, the device on which the SAF database resides must be shared. TSO RVARY command will show you if SAF database is in DATA SHARING MODE.
-- If it is a first-time z/OSMF setup, please follow the link above to create z/OSMF nucleus on your system:
+- If it is a first-time z/OSMF setup, please follow the link below to create z/OSMF nucleus on your system:
 https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua300/izulite_CreateTheNucleus.htm
-- 
+- z/OSMF security authorizations (Security profiles for the z/OSMF nucleus) will be used by all z/OSMF servers across  
 
 ### The requirements of z/OSMF HA parmlib member in Sysplex
 - Each system uses a different IZUPRMxx member. For example IZUPRM0A and IZUPRM0B
