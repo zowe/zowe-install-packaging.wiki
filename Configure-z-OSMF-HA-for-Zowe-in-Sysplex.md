@@ -5,12 +5,12 @@ z/OSMF HA should be configured in Hot Standby mode to ensure availability of RES
 - Shared File System environment https://www.ibm.com/support/knowledgecenter/en/SSLTBW_2.4.0/com.ibm.zos.v2r4.bpxb200/uxsys.htm
 - JESPLEX/JES2 Multi-Access Spool (MAS) environment
 
-### Setting up security
+### Setting up z/OSMF nucleus
 - If it is a first-time z/OSMF setup, please follow the link below to create z/OSMF nucleus on your system:
 https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua300/izulite_CreateTheNucleus.htm
-  - z/OSMF security authorizations will be used by all z/OSMF servers across multiple systems.
-  - The different STARTED profiles should be defined for z/OSMF servers.
-- 
+- z/OSMF security authorizations will be used by all z/OSMF servers across multiple systems.
+- The different STARTED profiles should be defined for z/OSMF servers.
+- Create the different shared file system for each z/OSMF servers.
 
 ### The requirements of z/OSMF HA parmlib member in Sysplex
 - Each system uses a different IZUPRMxx member. For example IZUPRM0A and IZUPRM0B
