@@ -1,0 +1,1 @@
+To enable JWT for z/OSMF HA in Sysplex, 
