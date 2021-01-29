@@ -12,4 +12,4 @@
 
 ### How To
 * [[Configure z/OSMF HA for Zowe in Sysplex]]
-* [[Enable JWT function on z/OSMF HA server]]
+* [[Enable JWT function on z/OSMF HA servers]]
