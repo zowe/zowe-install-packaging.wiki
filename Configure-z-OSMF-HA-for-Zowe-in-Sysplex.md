@@ -28,7 +28,7 @@ https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua30
 - _USER_DIR_, each instance uses a shared file system with a unique mount point for each AUTOSTART group that be automatically started. For example, /global/zosmf/zosmfa and /global/zosmf/zosmfb
 
 ### TCP/IP definitions for Sysplex Distributor
-The following DVIPA configuration ensures the availability of z/OSMF for Hot-Standby. Suppose, for example, that you have a Sysplex of two systems: A, B:
+The following DVIPA configuration ensures the availability of z/OSMF for Hot-Standby. For example, suppose that you have a Sysplex of two systems: A, B:
 1. Enable dynamic XCF on each host:
 - `IPCONFIG SYSPLEXROUTING DYNAMICXCF x.x.x.A 255.255.255.0 1` for SYSA
 - `IPCONFIG SYSPLEXROUTING DYNAMICXCF x.x.x.B 255.255.255.0 1` for SYSB
