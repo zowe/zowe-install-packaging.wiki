@@ -15,17 +15,17 @@ For example, suppose a Sysplex consists of two z/OS systems (SYSA, SYSB). z/OSMF
 
 `https://x.x.x.V/zosmf/restfiles/ds?dslevel=IBMUSER.**`
 
-2. Make sure that the generated LTPA Token works properly:
+2. Make sure that the generated LTPA token works properly:
 
 `curl -k -v https://x.x.x.V/zosmf/restjobs/jobs?owner=* -H "Cookie: LtpaToken2=ltpa token value"`
 
 3. Stop z/OSMF server A (IZUSVRA) on SYSA, P IZUSVRA or remove SYSA from the Sysplex so that the failover happens
 
-4. Make a request to a z/OSMF REST Service with LTPA Token value you got in step 2:
+4. Make a request to a z/OSMF REST Service with LTPA token value you got in step 2:
 
 `curl -k -v https://x.x.x.V/zosmf/restjobs/jobs?owner=* -H "Cookie: LtpaToken2=ltpa token value"`
 
 **Expected result:**
 
 - Dynamic VIPA takeover will happen, z/OSMF server B (IZUSVTB) becomes the preferred server and accepts all new incoming requests.
-- The successful response for your request (step 4) which indicates the LTPA Token is still valid.
+- The successful response for your request (step 4) which indicates the LTPA token is still valid.
