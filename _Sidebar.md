@@ -11,7 +11,7 @@
   - [Spec for MVS artifact creation during install](https://github.com/zowe/zowe-install-packaging/wiki/Spec-for-MVS-artifacts---git-issue-519)
 
 ### How To
-* [[Configure z/OSMF HA for Zowe in Sysplex]]
+* [[Configure zOSMF HA for Zowe in Sysplex]]
 * [[Enable JWT function on z/OSMF HA servers]]
 * [[Enable single sign-on on z/OSMF HA servers]]
 
