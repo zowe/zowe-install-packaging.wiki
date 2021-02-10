@@ -14,4 +14,4 @@
 * [[Configure zOSMF HA for Zowe in Sysplex]]
 * [[Enable JWT function on zOSMF HA servers]]
 * [[Enable single sign-on on zOSMF HA servers]]
-- [Generate and evaluate PassTicket for APIML Services - Zowe HA]
+* [[Generate and evaluate PassTicket for APIML Services Zowe HA]]
