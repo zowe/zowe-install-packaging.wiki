@@ -21,7 +21,7 @@ For example, suppose a Sysplex consists of two z/OS systems (SYSA, SYSB). z/OSMF
 
 3. Stop z/OSMF server A (IZUSVRA) on SYSA, P IZUSVRA or remove SYSA from the Sysplex so that the failover happens
 
-4. Make a request to a z/OSMF REST Service with LTPA token value you got in step 2:
+4. Make a request to a z/OSMF REST Service to validate LTPA token you got in step 2:
 
 `curl -k -v https://x.x.x.V/zosmf/restjobs/jobs?owner=* -H "Cookie: LtpaToken2=ltpa token value"`
 
