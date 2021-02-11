@@ -28,7 +28,9 @@ For example, suppose a Sysplex consists of two z/OS systems (SYSA, SYSB). z/OSMF
 
 `curl -k -v https://x.x.x.V/zosmf/restjobs/jobs?owner=* -H "Cookie: jwtToken=jwt token value"`
 
-5.  
+5. Use the ticket created on step 2 to validate passticket:
+
+`curl -k -v 'https://x.x.x.V/zosmf/restfiles/fs?path=/etc' -H 'X-CSRF-ZOSMF-HEADER: *' -u userid`
 
 
 
