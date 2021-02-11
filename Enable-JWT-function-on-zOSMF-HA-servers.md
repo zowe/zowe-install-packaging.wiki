@@ -13,8 +13,7 @@ To build the JWT token, all z/OSMF instances should be pointed to the same `keyA
 For example, suppose a Sysplex consists of two z/OS systems (SYSA, SYSB). z/OSMF server A (IZUSVRA) is autostarted on SYSA and similarly, z/OSMF server B (IZUSVRB) is autostarted on SYSB. IZUSVRA as preferred receives all incoming requests.
 
 1. Generate jwtToken by making a request to a z/OSMF REST Service:
-
-`https://x.x.x.V/zosmf/restfiles/ds?dslevel=IBMUSER.**`
+`curl -k -v https://x.x.x.V/zosmf/services/authenticate -H 'X-CSRF-ZOSMF-HEADER: *' -u ibmuser -X POST`
 
 2. Make sure that the generated jwtToken works properly:
 
