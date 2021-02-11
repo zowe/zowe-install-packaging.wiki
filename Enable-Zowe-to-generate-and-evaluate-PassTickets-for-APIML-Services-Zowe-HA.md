@@ -19,10 +19,10 @@ For example, suppose a Sysplex consists of two z/OS systems (SYSA, SYSB). z/OSMF
 2. Generate passticket from zowe:
 - Create apimlToken:
 
-`curl -k -v https://x.x.x.V:7554/api/v1/gateway/auth/login -d '{"username":"userid","password":"password"}'`
+`curl -k -v https://hostname:7554/api/v1/gateway/auth/login -d '{"username":"userid","password":"password"}'`
 - Generate ticket:
 
-`curl -k -v https://x.x.x.V:7554/api/v1/gateway/auth/ticket -H 'Cookie: apimlAuthenticationToken=apiml token value' -d '{"applicationName":"IZUDFLT"}' --cert ~/Desktop/keystore/localhost/localhost.keystore.cer --key ~/Desktop/keystore/localhost/localhost.keystore.key.88591`
+`curl -k -v https://hostname:7554/api/v1/gateway/auth/ticket -H 'Cookie: apimlAuthenticationToken=apiml token value' -d '{"applicationName":"IZUDFLT"}' --cert ~/Desktop/keystore/localhost/localhost.keystore.cer --key ~/Desktop/keystore/localhost/localhost.keystore.key.88591`
 
 3. Stop z/OSMF server A (IZUSVRA) on SYSA, P IZUSVRA or remove SYSA from the Sysplex so that the failover happens
 
