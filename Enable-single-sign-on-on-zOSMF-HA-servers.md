@@ -13,7 +13,7 @@ For example, suppose a Sysplex consists of two z/OS systems (SYSA, SYSB). z/OSMF
 
 1. Generate LTPA token by making a request to a z/OSMF REST Service:
 
-`curl -k -v https://x.x.x.V/zosmf/services/authenticate -H 'X-CSRF-ZOSMF-HEADER: *' -u ibmuser -X POST`
+`curl -k -v https://x.x.x.V/zosmf/services/authenticate -H 'X-CSRF-ZOSMF-HEADER: *' -u userid -X POST`
 
 2. Make sure that the generated LTPA token works properly:
 
