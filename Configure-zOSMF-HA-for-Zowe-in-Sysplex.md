@@ -12,7 +12,7 @@ z/OSMF HA should be configured in Hot Standby mode to ensure availability of RES
 1. Create security configuration by sample JCL **SYS1.SAMPLIB(IZUSEC)**
    - z/OSMF security authorizations will be used by all z/OSMF servers across multiple systems
 2. Create a shared file system per z/OSMF server by sample JCL **SYS1.SAMPLIB(IZUMKFS)**. It holds configuration settings and persist data
-3. Sample Parmlib Member, SYS1.SAMPLIB(IZUPRM00) must be copied to PARMLIB and modified according to **The requirements of z/OSMF HA parmlib member in Sysplex**
+3. Sample Parmlib Member, **SYS1.SAMPLIB(IZUPRM00)** must be copied to PARMLIB and modified according to **The requirements of z/OSMF HA parmlib member in Sysplex**
    - Each system uses a different IZUPRMxx member. For example IZUPRM0A and IZUPRM0B
 4. Copy the following procedures from **SYS1.PROCLIB** into your JES concatenation:
    - IZUSVR1  (each z/OSMF server should use the different started procedure. For example IZUSVRA and IZUSVRB)
