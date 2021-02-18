@@ -8,14 +8,21 @@ z/OSMF HA should be configured in Hot Standby mode to ensure availability of RES
 - Extended MCS console (EMCS)
 
 ### Setting up z/OSMF nucleus
-- If it is a first-time z/OSMF setup, please follow the link below to create z/OSMF nucleus on your system:
+- If it is a first-time z/OSMF setup, please follow the following steps:
+1. Create security configuration by sample JCL **SYS1.SAMPLIB(IZUSEC)**
+   - z/OSMF security authorizations will be used by all z/OSMF servers across multiple systems
+2. Create a shared file system per z/OSMF server by sample JCL **SYS1.SAMPLIB(IZUMKFS)**. It holds configuration settings and persist data
+3. Sample Parmlib Member, SYS1.SAMPLIB(IZUPRM00) must be copied to PARMLIB and modified according to **The requirements of z/OSMF HA parmlib member in Sysplex**
+   - Each system uses a different IZUPRMxx member. For example IZUPRM0A and IZUPRM0B
+4. Copy the following procedures from **SYS1.PROCLIB** into your JES concatenation:
+   - IZUSVR1  (each z/OSMF server should use the different started procedure. For example IZUSVRA and IZUSVRB)
+   - IZUANG1
+   - IZUFPROC
+5. The different STARTED profiles should be defined for z/OSMF servers. 
+- For more information please follow the link below:
 https://www.ibm.com/support/knowledgecenter/SSLTBW_2.4.0/com.ibm.zos.v2r4.izua300/izulite_CreateTheNucleus.htm
-- z/OSMF security authorizations will be used by all z/OSMF servers across multiple systems.
-- The different STARTED profiles should be defined for z/OSMF servers.
-- Create the different shared file system for each z/OSMF server.
 
 ### The requirements of z/OSMF HA parmlib member in Sysplex
-- Each system uses a different IZUPRMxx member. For example IZUPRM0A and IZUPRM0B
 - _AUTOSTART_GROUP_, more than one z/OSMF server (independent z/OSMF instances) is to be autostarted in a Sysplex. For instance, System A will autostart a server and similarly, System B will autostart the second z/OSMF server.
   - z/OSMF has a default autostart group (IZUDFLT) which is used in monoplex or single z/OS image. To have more z/OSMF servers autostarted in a Sysplex, you must associate each server and the systems it serves with a unique autostart group name. For example, AUTOSTART_GROUP('IZUDFLA') for System A and AUTOSTART_GROUP('IZUDFLB') for System B
 - _AUTOSTART(LOCAL)_ should be used by all z/OSMF instances.
