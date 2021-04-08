@@ -88,7 +88,7 @@ The component level `certificate` instruction will overwrite part of the values 
 
 ## Configure Zowe instance
 
-You can run `zowe-configure-instance.sh` as usual to create Zowe instance directory. For example, `zowe-configure-instance.sh -c /global/zowe/instance121`.
+You can run `zowe-configure-instance.sh` as usual to create Zowe instance directory. For example, `zowe-configure-instance.sh -c /global/zowe/instance121`. The Zowe instance directory must be put on a shared volume where all LPARs in the Sysplex can access. `/global/zowe/instance` is the suggested location.
 
 **Expected result,** you will see these extra information introducing YAML configuration.
 
@@ -97,6 +97,7 @@ As technical preview, Zowe now provides a new way to customize your instance wit
 You can convert your instance.env file by running this script:
   <instance-dir>/bin/utils/convert-to-zowe-yaml.sh > <instance-dir>/zowe.yaml
 The zowe.yaml will take effect once you delete or rename your <instance-dir>/instance.env file.
+Please check <instance-dir>/bin/example-zowe.yaml and see how you can customize Zowe instance.
 This YAML configuration format is mandatory to deploy Zowe in a Parallel Sysplex environment.
 ```
 
@@ -118,6 +119,10 @@ Now if you run `ls -laT` again, it should show like `- untagged    T=off -rw-r--
 Now you can delete your `<instance-dir>/instance.env` and start Zowe.
 
 **Expected result,** Zowe should start as normal without issues.
+
+## Customize HA Instances
+
+You can follow `<instance-dir>/bin/example-zowe.yaml` `haInstances` section to define your instances. Also check the example about how to customize component certificate.
 
 ## Configure launcher `ZWESLSTC`
 
@@ -158,6 +163,10 @@ SETROPTS RACLIST(STARTED) REFRESH
 Run this command to start Zowe: `/S ZWESLSTC`
 
 ## Troubleshooting
+
+### ZIS status not OK
+
+We need `ZWESISTC` be started on every LPAR you plan to run ZSS services.
 
 ### TCPIP resolver failure
 
