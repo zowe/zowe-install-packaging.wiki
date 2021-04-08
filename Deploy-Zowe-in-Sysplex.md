@@ -6,12 +6,6 @@ Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tre
 
 **Expected result:** install the build and start Zowe as usual, the Zowe instance should pass all [sanity test](https://github.com/zowe/zowe-install-packaging/tree/users/jack/yaml-config/tests/sanity).
 
-## Prepare zowe.yaml file
-
-Run `${INSTANCE_DIR}/bin/utils/convert-to-zowe-yaml.sh` to convert your `instance.env` to matching YAML configuration. The `zowe.yaml` will be placed into your instance directory. Now you can remove your `instance.env` and restart Zowe.
-
-**Expected result:** Zowe should start without any issues.
-
 ## Customize component-level certificates
 
 When you customize `zowe-setup-certificates.env` before running `zowe-setup-certificates.sh`, you may already notice new variables `COMPONENT_LEVEL_CERTIFICATES`, `EXTERNAL_COMPONENT_CERTIFICATES` and `EXTERNAL_COMPONENT_CERTIFICATE_ALIASES`. Read the instruction, uncomment and modify value of `COMPONENT_LEVEL_CERTIFICATES`.
@@ -106,6 +100,21 @@ The zowe.yaml will take effect once you delete or rename your <instance-dir>/ins
 This YAML configuration format is mandatory to deploy Zowe in a Parallel Sysplex environment.
 ```
 
+Execute `<instance-dir>/bin/utils/convert-to-zowe-yaml.sh > <instance-dir>/zowe.yaml` to generate `zowe.yaml`.
+
+_**Note:**_ please be aware of the tagging of `zowe.yaml`. To allow Zowe to read the file properly, it must be `IBM-1047` encoding.
+
+Check the encoding with `ls -laT <instance-dir>`. If you see line like `t ISO8859-1   T=on  -rw-r--r--   1 ROOT     ZWEADMIN    3637 Apr  7 23:51 zowe.yaml`, that means the encoding is not correct, we need to convert it to `IBM-1047` encoding with these commands:
+
+```
+cd <instance-dir>
+chtag -r zowe.yaml
+iconv -f ISO8859-1 -t IBM-1047 zowe.yaml > zowe.yaml.1047
+mv mv zowe.yaml.1047 zowe.yaml
+```
+
+Now if you run `ls -laT` again, it should show like `- untagged    T=off -rw-r--r--   1 ROOT     ZWEADMIN    3637 Apr  7 23:51 zowe.yaml`.
+
 Now you can delete your `<instance-dir>/instance.env` and start Zowe.
 
 **Expected result,** Zowe should start as normal without issues.
@@ -147,3 +156,25 @@ SETROPTS RACLIST(STARTED) REFRESH
 ### Start Zowe with ZWESLSTC
 
 Run this command to start Zowe: `/S ZWESLSTC`
+
+## Troubleshooting
+
+### TCPIP resolver failure
+
+If you see these errors in your Zowe job log, that means your TCP resolver is not configured properly. This is important for Sysplex deployment to make sure 2 LPARs can communicate each other with domain name.
+
+```
+EZZ2376I Could not determine TCPIPjobname, using default of 'INET'                                                
+EZZ2377I Could not establish affinity with INET (1011/11B3005A) - can not provide the requested option information
+```
+
+To resolve this issue,
+
+- if you are using `instance.env`, you can add line `RESOLVER_CONFIG="//'USER.PARMLIB(TCPDATA)'"` to it,
+- if you are using `zowe.yaml`, you can add entry `RESOLVER_CONFIG: "//'USER.PARMLIB(TCPDATA)'"` to `zowe.environments`.
+
+You need to find correct parmlib where your `TCPDATA` located.
+
+### Zombie address spaces
+
+Reason is still unknown. Please `su` and use `ps -elf | grep ZWESVUSR | awk '{print $2}' | xargs kill -9` to kill all processes running as `ZWESVUSR` after Zowe is stopped.
