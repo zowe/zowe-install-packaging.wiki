@@ -10,7 +10,7 @@ Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tre
 
 When you customize `zowe-setup-certificates.env` before running `zowe-setup-certificates.sh`, you may already notice new variables `COMPONENT_LEVEL_CERTIFICATES`, `EXTERNAL_COMPONENT_CERTIFICATES` and `EXTERNAL_COMPONENT_CERTIFICATE_ALIASES`. Read the instruction, uncomment and modify value of `COMPONENT_LEVEL_CERTIFICATES`.
 
-To successfully run `zowe-setup-certificates.sh` on Sysplex, the script may not be able to find your z/OSMF configuration, or fall back to wrong value. To proper define where is z/OSMF, define `ZOWE_ZOSMF_HOST` and `ZOWE_ZOSMF_PORT environment variables. `ZOWE_ZOSMF_HOST` should be the domain name of your Dynamic VIP Address (DVIPA). In our case, it's `zhaplex.svl.ibm.com`. For example.
+To successfully run `zowe-setup-certificates.sh` on Sysplex, the script may not be able to find your z/OSMF configuration, or fall back to wrong value. To proper define where is z/OSMF, define `ZOWE_ZOSMF_HOST` and `ZOWE_ZOSMF_PORT` environment variables. `ZOWE_ZOSMF_HOST` should be the domain name of your Dynamic VIP Address (DVIPA). In our case, it's `zhaplex.svl.ibm.com`. For example.
 
 ```
 export ZOWE_ZOSMF_HOST=zhaplex.svl.ibm.com
