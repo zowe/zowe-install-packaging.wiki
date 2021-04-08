@@ -2,19 +2,19 @@
 
 Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tree/General/libs-snapshot-local%2Forg%2Fzowe%2F1.21.0-PR-2049) and install as usual.
 
-Expected result: install the build and start Zowe as usual, the Zowe instance should pass all [sanity test](https://github.com/zowe/zowe-install-packaging/tree/users/jack/yaml-config/tests/sanity).
+**Expected result:** install the build and start Zowe as usual, the Zowe instance should pass all [sanity test](https://github.com/zowe/zowe-install-packaging/tree/users/jack/yaml-config/tests/sanity).
 
 ## Prepare zowe.yaml file
 
 Run `${INSTANCE_DIR}/bin/utils/convert-to-zowe-yaml.sh` to convert your `instance.env` to matching YAML configuration. The `zowe.yaml` will be placed into your instance directory. Now you can remove your `instance.env` and restart Zowe.
 
-Expected result: Zowe should start without any issues.
+**Expected result:** Zowe should start without any issues.
 
 ## Customize certificates
 
 When you customize `zowe-setup-certificates.env` before running `zowe-setup-certificates.sh`, you may already notice new variables `COMPONENT_LEVEL_CERTIFICATES`, `EXTERNAL_COMPONENT_CERTIFICATES` and `EXTERNAL_COMPONENT_CERTIFICATE_ALIASES`. Follow the instruction, uncomment `COMPONENT_LEVEL_CERTIFICATES` and run `zowe-setup-certificates.sh`.
 
-Expected result #1, you should see these extra files in `<keystore>/localhost/`:
+**Expected result #1,** you should see these extra files in `<keystore>/localhost/`:
 
 ```
 localhost.keystore.app-server.cer
@@ -36,7 +36,7 @@ localhost.keystore.zss_signed.cer
 
 These are the PEM format certificates.
 
-Expected result #2, run below command to list content of the keystore:
+**Expected result #2,** run below command to list content of the keystore:
 
 ```
 $ keytool -v -list -storepass password -storetype PKCS12 -keystore localhost.keystore.p12
@@ -44,7 +44,7 @@ $ keytool -v -list -storepass password -storetype PKCS12 -keystore localhost.key
 
 You should see certificates generated for each components with proper alias name.
 
-Expected result #3, check `<keystore>/zowe-certificates.env`, it should show instructions like this:
+**Expected result #3,** check `<keystore>/zowe-certificates.env`, it should show instructions like this:
 
 ```
 # To configure certificate for gateway, you can add these entries to "components.gateway" of your YAML configuration:
