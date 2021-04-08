@@ -10,7 +10,7 @@ Run `${INSTANCE_DIR}/bin/utils/convert-to-zowe-yaml.sh` to convert your `instanc
 
 **Expected result:** Zowe should start without any issues.
 
-## Customize certificates
+## Customize component-level certificates
 
 When you customize `zowe-setup-certificates.env` before running `zowe-setup-certificates.sh`, you may already notice new variables `COMPONENT_LEVEL_CERTIFICATES`, `EXTERNAL_COMPONENT_CERTIFICATES` and `EXTERNAL_COMPONENT_CERTIFICATE_ALIASES`. Follow the instruction, uncomment `COMPONENT_LEVEL_CERTIFICATES` and run `zowe-setup-certificates.sh`.
 
@@ -46,7 +46,7 @@ You should see certificates generated for each components with proper alias name
 
 **Expected result #3,** check `<keystore>/zowe-certificates.env`, it should show instructions like this:
 
-```
+```shell
 # To configure certificate for gateway, you can add these entries to "components.gateway" of your YAML configuration:
 # certificate:
 #   keystore:
