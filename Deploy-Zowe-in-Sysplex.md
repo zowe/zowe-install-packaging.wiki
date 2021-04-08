@@ -6,6 +6,11 @@ Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tre
 
 **Expected result:** install the build and start Zowe as usual, the Zowe instance should pass all [sanity test](https://github.com/zowe/zowe-install-packaging/tree/users/jack/yaml-config/tests/sanity).
 
+## Pre-reqs
+
+- DVIPA configuration for z/OSMF and Zowe. Can follow instructions here [TCP/IP definitions for Sysplex Distributor](https://github.com/zowe/zowe-install-packaging/wiki/Configure-zOSMF-HA-for-Zowe-in-Sysplex#tcpip-definitions-for-sysplex-distributor)
+- `NODE_HOME` must be defined before you run `zowe-install.sh`
+
 ## Customize component-level certificates
 
 When you customize `zowe-setup-certificates.env` before running `zowe-setup-certificates.sh`, you may already notice new variables `COMPONENT_LEVEL_CERTIFICATES`, `EXTERNAL_COMPONENT_CERTIFICATES` and `EXTERNAL_COMPONENT_CERTIFICATE_ALIASES`. Read the instruction, uncomment and modify value of `COMPONENT_LEVEL_CERTIFICATES`.
