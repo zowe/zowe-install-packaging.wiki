@@ -1,5 +1,3 @@
-# Deploy Zowe in Sysplex
-
 ## Download test Zowe build
 
 Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tree/General/libs-snapshot-local%2Forg%2Fzowe%2F1.21.0-PR-2049) and install as usual.
