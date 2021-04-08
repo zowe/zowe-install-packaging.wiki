@@ -160,7 +160,11 @@ SETROPTS RACLIST(STARTED) REFRESH
 
 ### Start Zowe with ZWESLSTC
 
-Run this command to start Zowe: `/S ZWESLSTC`
+Run this command to start Zowe: `S ZWESLSTC,HAINST=<ha-instance-id>`. For example, `S ZWESLSTC,HAINST=TIVLP14A`.
+
+To terminate Zowe, run `P ZWESLSTC` command.
+
+To stop a component, run `F ZWESLSTC,APPL=STOP(<component>)` command. For example, `F ZWESLSTC,APPL=STOP(files-api)`. To start a component, run `F ZWESLSTC,APPL=START(<component>)` command.
 
 ## Troubleshooting
 
@@ -186,4 +190,7 @@ You need to find correct parmlib where your `TCPDATA` located.
 
 ### Zombie address spaces
 
-Reason is still unknown. Please `su` and use `ps -elf | grep ZWESVUSR | awk '{print $2}' | xargs kill -9` to kill all processes running as `ZWESVUSR` after Zowe is stopped.
+Reason is still unknown. To remove zombie processes after Zowe is stopped,
+
+- in USS, issue `su` and use `ps -elf | grep ZWESVUSR | awk '{print $2}' | xargs kill -9` to kill all processes running as `ZWESVUSR`,
+- in SDSF.DA panel, find all ZWE address spaces and cancel them.
