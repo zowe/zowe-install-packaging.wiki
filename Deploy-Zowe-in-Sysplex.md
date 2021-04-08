@@ -11,6 +11,12 @@ Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tre
 - DVIPA configuration for z/OSMF and Zowe. Can follow instructions here [TCP/IP definitions for Sysplex Distributor](https://github.com/zowe/zowe-install-packaging/wiki/Configure-zOSMF-HA-for-Zowe-in-Sysplex#tcpip-definitions-for-sysplex-distributor)
 - `NODE_HOME` must be defined before you run `zowe-install.sh`
 
+## Changes on `ZWESVSTC`
+
+In [PR-2049](https://github.com/zowe/zowe-install-packaging/pull/2049), there is optional change on `ZWESVSTC` to allow it to start Zowe with different HA instance ID. If you already have `ZWESVSTC` in your problib, you will need to copy again from `SZWESAMP` and overwrite the existing version in proclib.
+
+**Expected result,** you can use `zowe-start.sh [ha-instance-id]` to start a specific HA instance. `[ha-instance-id]` is optional and it will be default to `SYSNAME` system variable where your LPAR is located in Sysplex.
+
 ## Customize component-level certificates
 
 When you customize `zowe-setup-certificates.env` before running `zowe-setup-certificates.sh`, you may already notice new variables `COMPONENT_LEVEL_CERTIFICATES`, `EXTERNAL_COMPONENT_CERTIFICATES` and `EXTERNAL_COMPONENT_CERTIFICATE_ALIASES`. Read the instruction, uncomment and modify value of `COMPONENT_LEVEL_CERTIFICATES`.
