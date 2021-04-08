@@ -92,6 +92,24 @@ Owner: CN=Zowe Service - gateway, OU=API Mediation Layer, O=Zowe Sample, L=Pragu
 
 The component level `certificate` instruction will overwrite part of the values defined in `zowe.internalCertificate`.
 
+## Configure Zowe instance
+
+You can run `zowe-configure-instance.sh` as usual to create Zowe instance directory. For example, `zowe-configure-instance.sh -c /global/zowe/instance121`.
+
+**Expected result,** you will see these extra information introducing YAML configuration.
+
+```
+As technical preview, Zowe now provides a new way to customize your instance with a YAML file.
+You can convert your instance.env file by running this script:
+  <instance-dir>/bin/utils/convert-to-zowe-yaml.sh > <instance-dir>/zowe.yaml
+The zowe.yaml will take effect once you delete or rename your <instance-dir>/instance.env file.
+This YAML configuration format is mandatory to deploy Zowe in a Parallel Sysplex environment.
+```
+
+Now you can delete your `<instance-dir>/instance.env` and start Zowe.
+
+**Expected result,** Zowe should start as normal without issues.
+
 ## Configure launcher `ZWESLSTC`
 
 During installation, you may notice lines like this showing on the output:
