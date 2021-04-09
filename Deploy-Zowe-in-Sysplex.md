@@ -122,7 +122,7 @@ Check the encoding with `ls -laT <instance-dir>`. If you see line like `t ISO885
 cd <instance-dir>
 chtag -r zowe.yaml
 iconv -f ISO8859-1 -t IBM-1047 zowe.yaml > zowe.yaml.1047
-mv mv zowe.yaml.1047 zowe.yaml
+mv zowe.yaml.1047 zowe.yaml
 ```
 
 Now if you run `ls -laT` again, it should show like `- untagged    T=off -rw-r--r--   1 ROOT     ZWEADMIN    3637 Apr  7 23:51 zowe.yaml`.
