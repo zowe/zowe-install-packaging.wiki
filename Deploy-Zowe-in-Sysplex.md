@@ -129,7 +129,7 @@ Now if you run `ls -laT` again, it should show like `- untagged    T=off -rw-r--
 
 Now you can delete your `<instance-dir>/instance.env` and start Zowe.
 
-You can follow `<instance-dir>/bin/example-zowe.yaml` `haInstances` section to define your instances. Also check the example about how to customize component certificate.
+You can follow `<instance-dir>/bin/example-zowe.yaml` `haInstances` section to define your instances. Also check the example about how to customize component certificate. The original design of YAML config can be found here: https://drive.google.com/file/d/1Z0QSpQ2qc5tTBUQYAVAva7kyKXj4n9V7/view?usp=sharing.
 
 **Expected result,** Zowe should start as normal without issues.
 
