@@ -11,7 +11,7 @@ Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tre
 - DVIPA configuration for z/OSMF and Zowe. Can follow instructions here [TCP/IP definitions for Sysplex Distributor](https://github.com/zowe/zowe-install-packaging/wiki/Configure-zOSMF-HA-for-Zowe-in-Sysplex#tcpip-definitions-for-sysplex-distributor)
 - `NODE_HOME` must be defined before you run `zowe-install.sh`
 
-## Changes on `ZWESVSTC`
+## ~~Changes on `ZWESVSTC`~~ (this change has been temporarily removed from PR-2049)
 
 In [PR-2049](https://github.com/zowe/zowe-install-packaging/pull/2049), there is optional change on `ZWESVSTC` to allow it to start Zowe with different HA instance ID. If you already have `ZWESVSTC` in your problib, you will need to copy again from `SZWESAMP` and overwrite the existing version in proclib.
 
@@ -19,7 +19,7 @@ In [PR-2049](https://github.com/zowe/zowe-install-packaging/pull/2049), there is
 
 ## Customize component-level certificates
 
-When you customize `zowe-setup-certificates.env` before running `zowe-setup-certificates.sh`, you may already notice new variables `COMPONENT_LEVEL_CERTIFICATES`, `EXTERNAL_COMPONENT_CERTIFICATES` and `EXTERNAL_COMPONENT_CERTIFICATE_ALIASES`. Read the instruction, uncomment and modify value of `COMPONENT_LEVEL_CERTIFICATES`.
+When you customize `zowe-setup-certificates-for-ha.env` before running `zowe-setup-certificates.sh`, you may already notice new variables `COMPONENT_LEVEL_CERTIFICATES`, `EXTERNAL_COMPONENT_CERTIFICATES` and `EXTERNAL_COMPONENT_CERTIFICATE_ALIASES`. Read the instruction, uncomment and modify value of `COMPONENT_LEVEL_CERTIFICATES`.
 
 To successfully run `zowe-setup-certificates.sh` on Sysplex, the script may not be able to find your z/OSMF configuration, or fall back to wrong value. To proper define where is z/OSMF, define `ZOWE_ZOSMF_HOST` and `ZOWE_ZOSMF_PORT` environment variables. `ZOWE_ZOSMF_HOST` should be the domain name of your Dynamic VIP Address (DVIPA). In our case, it's `zhaplex.svl.ibm.com`. For example.
 
@@ -101,7 +101,7 @@ The component level `certificate` instruction will overwrite part of the values 
 
 You can run `zowe-configure-instance.sh` as usual to create Zowe instance directory. For example, `zowe-configure-instance.sh -c /global/zowe/instance121`. The Zowe instance directory must be put on a shared volume where all LPARs in the Sysplex can access. `/global/zowe/instance` is the suggested location.
 
-**Expected result,** you will see these extra information introducing YAML configuration.
+~~**Expected result,** you will see these extra information introducing YAML configuration.~~ (This change has been temporarily removed from PR-2049)
 
 ```
 As technical preview, Zowe now provides a new way to customize your instance with a YAML file.
