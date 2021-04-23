@@ -1,6 +1,7 @@
 Some chapters/parts of Zowe documentation probably require changes for Zowe high availability. This page includes only a list of changes. We will add the detailed information once we conclude with this list.
 
 **Chapter 1**: Getting Started
+
 - Zowe overview:
   - Component Overview
     - Add _Zowe Launcher as a component for HA_ (https://github.com/zowe/launcher)
@@ -21,3 +22,17 @@ Some chapters/parts of Zowe documentation probably require changes for Zowe high
 - Zowe CLI quick start - Using profiles 
   - Creating a zosmf profile
     - If z/OSMF is configured for HA in Sysplex, the CLI zosmf-profile should be created with DVIPA address/hostname.        (https://github.com/zowe/zowe-install-packaging/issues/1475)
+
+**Chapter 2** : User Guide 
+  
+- Planning the installation of Zowe server components
+  - Planning z/OS installation
+    - _Zowe has two started tasks ..._ should be changed to three started tasks to include Zowe Launcher for HA.
+    - Add _ZWESLSTC as Zowe Launcher which provides an advanced launcher for Zowe components..._
+
+- Topology of the Zowe z/OS launch process
+  - INSTANCE_DIR (Q) Do we need to mention YAML file for HA in INSTANCE_DIR?
+    - instance.env
+    - YAML file (zowe.yaml) , customize your instance with a YAML file
+
+- System requirements
