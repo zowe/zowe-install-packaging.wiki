@@ -18,5 +18,5 @@
 * [[Deploy Zowe in Sysplex]]
 
 ### Zowe HA documentation
-* [[Changes to the current documentation]]
+* [[List of changes to the current documentation]]
 * [[Additions to the current documentation]]
