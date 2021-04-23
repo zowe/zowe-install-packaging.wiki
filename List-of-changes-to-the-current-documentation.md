@@ -1,25 +1,23 @@
-Some chapters/parts of Zowe documentation probably require changes to include Zowe high availability. This page includes only a list of changes. Once we decide on 
+Some chapters/parts of Zowe documentation probably require changes for Zowe high availability. This page includes only a list of changes. We will add the detailed information once we conclude with this list.
 
 **Chapter 1**: Getting Started
 - Zowe overview:
   - Component Overview
-    - Add Zowe Launcher as a component (https://github.com/zowe/launcher)
+    - Add _Zowe Launcher as a component for HA_ (https://github.com/zowe/launcher)
 
-2- Component Overview ... API Mediation Layer ... API Mediation Layer architecture
-   (Q) Will APIML architecture be different in HA/Sysplex from the single image? 
+- Component Overview - API Mediation Layer
+  - API Mediation Layer architecture
+    - (Q) Will APIML architecture be different in HA/Sysplex from the single image?
 
-3- Component Overview ... API Mediation Layer ... Key features
-   We have already High-Availability as a key feature:
-   "High-Availability: API Mediation Layer is designed with high-availability of services and scalability in mind."
-   (Q) Do we need to add Caching Service as a key feature for HA or rephrase the current High-Availability feature?
+  - Key features
+    - We have already High-Availability as a key feature High-Availability: `API Mediation Layer is designed with high-availability of services and scalability in mind.` (Q) Do we need to add Caching Service as a key feature for HA or rephrase above High-Availability feature?
 
-4- Component Overview ... API Mediation Layer ... Components
-   (A) Caching Service
+  - Components
+    - Add _Caching Service as a APIML service/component for HA_
 
-Chapter 1: Getting Started --- Zowe architecture:
-           (A) Zowe architecture when using high availability
+- Zowe architecture:
+  - Add _Zowe HA architecture when using Sysplex_
 
-Chapter 1: Getting Started --- Zowe CLI quick start:
-           Using profiles --- Creating a zosmf profile
-           (A) If z/OSMF is configured for HA in Sysplex, the CLI zosmf-profile should be created with DVIPA address/hostname.
-           https://github.com/zowe/zowe-install-packaging/issues/1475
+- Zowe CLI quick start - Using profiles 
+  - Creating a zosmf profile
+    - If z/OSMF is configured for HA in Sysplex, the CLI zosmf-profile should be created with DVIPA address/hostname.        (https://github.com/zowe/zowe-install-packaging/issues/1475)
