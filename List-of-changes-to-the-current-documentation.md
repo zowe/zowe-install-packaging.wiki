@@ -25,14 +25,17 @@ Some chapters/parts of Zowe documentation probably require changes for Zowe high
 
 **Chapter 2** : User Guide 
   
-- Planning the installation of Zowe server components
-  - Planning z/OS installation
-    - _Zowe has two started tasks ..._ should be changed to three started tasks to include Zowe Launcher for HA.
-    - Add _ZWESLSTC as Zowe Launcher which provides an advanced launcher for Zowe components..._
+- Planning and preparing the installation
+  - Introduction
+    - Planning z/OS installation
+      - _Zowe has two started tasks ..._ should be changed to three started tasks to include Zowe Launcher for HA.
+      - Add _ZWESLSTC as Zowe Launcher which provides an advanced launcher for Zowe components..._
 
-- Topology of the Zowe z/OS launch process
-  - INSTANCE_DIR (Q) Do we need to mention YAML file for HA in INSTANCE_DIR?
-    - instance.env
-    - YAML file (zowe.yaml) , customize your instance with a YAML file
+  - Topology of the Zowe z/OS launch process
+    - INSTANCE_DIR (Q) Do we need to mention YAML file for HA in INSTANCE_DIR?
+      - instance.env
+      - YAML file (zowe.yaml) , customize your instance with a YAML file
 
 - System requirements
+  - Add _Zowe HA requirements (host)_
+
