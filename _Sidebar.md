@@ -16,6 +16,7 @@
 * [[Enable single sign-on on zOSMF HA servers]]
 * [[Enable Zowe to generate and evaluate PassTickets for APIML Services Zowe HA]]
 * [[Deploy Zowe in Sysplex]]
+* [[Test Zowe in Sysplex]]
 
 ### Zowe HA documentation
 * [[List of changes to the current documentation]]
