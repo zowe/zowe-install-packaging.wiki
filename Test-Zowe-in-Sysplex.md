@@ -1,0 +1,1 @@
+This documentation is manual test plan for deploying Zowe in Sysplex in HA mode. To deploy, check documentation [here](https://github.com/zowe/zowe-install-packaging/wiki/Deploy-Zowe-in-Sysplex).
