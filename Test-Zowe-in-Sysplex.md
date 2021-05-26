@@ -86,7 +86,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - `zowe.yaml` should look like:
-  ```
+  ```yaml
   haInstances:
     # HA instance ID
     tivlp13:
