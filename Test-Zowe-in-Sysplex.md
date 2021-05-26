@@ -181,9 +181,9 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - Zowe should function as normal.
-  - https://zhaplex.svl.ibm.com:7554 should acting as normal
-  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should working as normal.
-  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should working as normal.
+  - https://zhaplex.svl.ibm.com:7554 should function as normal
+  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should function as normal.
+  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should function as normal.
 - Visit and login to https://tivlp13.svl.ibm.com:7553 or https://tivlp14.svl.ibm.com:17553.
   - There should no warnings showing on the page.
   - `Instances currently registered with Eureka` section should show as below:
@@ -219,9 +219,9 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - Zowe should function as normal since we have one instance for each of component left.
-  - https://zhaplex.svl.ibm.com:7554 should acting as normal
-  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should working as normal.
-  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should working as normal.
+  - https://zhaplex.svl.ibm.com:7554 should function as normal
+  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should function as normal.
+  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should function as normal.
   - https://tivlp14.svl.ibm.com:17553 should show correct amount of services.
     * All dynamic registered services like APICATALOG, CACHINGSERVICE, GATEWAY, DISCOVERY, APP-SERVER should show only 1 instance `UP`.
     * All static registered services should still show as 2 instances but 1 `UP` 1 `DOWN`.
@@ -236,9 +236,9 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - Zowe should function as normal.
-  - https://zhaplex.svl.ibm.com:7554 should acting as normal
-  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should working as normal.
-  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should working as normal.
+  - https://zhaplex.svl.ibm.com:7554 should function as normal
+  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should function as normal.
+  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should function as normal.
   - https://tivlp14.svl.ibm.com:17553 should show correct amount of services.
     * All dynamic registered services like APICATALOG, CACHINGSERVICE, GATEWAY, DISCOVERY, APP-SERVER should show only 2 instance `UP`.
     * All static registered services should still show as 2 instances `UP`.
@@ -253,9 +253,9 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - Zowe should function as normal since we have one instance for each of component left.
-  - https://zhaplex.svl.ibm.com:7554 should acting as normal
-  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should working as normal.
-  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should working as normal.
+  - https://zhaplex.svl.ibm.com:7554 should function as normal
+  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should function as normal.
+  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should function as normal.
   - https://tivlp14.svl.ibm.com:17553 should show correct amount of services.
     * All dynamic registered services like APICATALOG, CACHINGSERVICE, GATEWAY, DISCOVERY, APP-SERVER should show only 1 instance `UP`.
     * All static registered services should still show as 2 instances but 1 `UP` 1 `DOWN`.
@@ -270,9 +270,9 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - Zowe should function as normal.
-  - https://zhaplex.svl.ibm.com:7554 should acting as normal
-  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should working as normal.
-  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should working as normal.
+  - https://zhaplex.svl.ibm.com:7554 should function as normal
+  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should function as normal.
+  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should function as normal.
   - https://tivlp14.svl.ibm.com:17553 should show correct amount of services.
     * All dynamic registered services like APICATALOG, CACHINGSERVICE, GATEWAY, DISCOVERY, APP-SERVER should show only 2 instance `UP`.
     * All static registered services should still show as 2 instances `UP`.
