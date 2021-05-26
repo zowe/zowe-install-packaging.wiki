@@ -1,8 +1,8 @@
 This documentation is manual test plan for deploying Zowe in Sysplex High Availability mode. To deploy Zowe in Sysplex, check documentation [here](https://github.com/zowe/zowe-install-packaging/wiki/Deploy-Zowe-in-Sysplex).
 
-# Test Configuration
+# A - Test Configuration
 
-## Test Case - zowe.yaml creation
+## Test Case A1 - zowe.yaml creation
 
 **Steps**
 
@@ -13,7 +13,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - `<instance-dir>/zowe.yaml` should be `untagged` and should be able to read from `vi` or `cat` utilities.
 - `<instance-dir>/zowe.yaml` should contains all customized values defined in original `instance.env`
 
-## Test Case - zowe.yaml adoption
+## Test Case A2 - zowe.yaml adoption
 
 **Steps**
 
@@ -23,11 +23,11 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 
 **Exist Criteria**
 
-- Zowe should be started normally,
-- All values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-<hostname>.env`, where `<hostname>` should be the system name where you start Zowe.
+- Zowe should be started normally with job name `ZWE1SV`,
+- All values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env`.
 - Zowe job log should show correct instance environment variables.
 
-## Test Case - customize zowe.yaml adoption with ZWESVSTC
+## Test Case A3 - customize zowe.yaml adoption with ZWESVSTC
 
 **Steps**
 
@@ -38,11 +38,11 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - Zowe should be started normally with job name `ZWE1SV`,
-- All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-<hostname>.env`, where `<hostname>` should be the system name where you start Zowe.
+- All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env`.
   - all Zowe services should be started normally on default ports.
 - Zowe job log should show correct instance environment variables.
 
-## Test Case - customize zowe.yaml adoption with ZWESLSTC
+## Test Case A4 - customize zowe.yaml adoption with ZWESLSTC
 
 **Steps**
 
@@ -53,11 +53,11 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - Zowe should be started normally with job name `ZWESLSTC`,
-- All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-<hostname>.env`, where `<hostname>` should be the system name where you start Zowe.
+- All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env`.
   - all Zowe services should be started normally on default ports.
 - Zowe job log should show correct instance environment variables.
 
-## Test Case - zowe.yaml allows customization per instance
+## Test Case A5 - zowe.yaml allows customization per instance
 
 **Steps**
 
@@ -68,19 +68,20 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Exist Criteria**
 
 - Zowe should be started normally with job name `ZWESLSTC` on `tivlp14`,
-- All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp14.env`.
+- All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp14a.env`.
   - `CATALOG_PORT` should have value of `17552`.
   - `ZWE_LAUNCH_COMPONENTS` shouldn't have `app-server` and `zss` in it.
 - Zowe job log should show information of starting `app-server` and `zss`.
 
-## Test Case - zowe.yaml allows deeper granular level of configuration
+## Test Case A6 - zowe.yaml allows deeper granular level of configuration
 
 **Steps**
 
 - Delete or rename `<instance-dir>/instance.env`,
 - Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
 - Modify `<instance-dir>/zowe.yaml` and add `haInstances.tivlp13.components.gateway.debug` entry with value `true`,
-- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13`.
+- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13`,
+- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A`.
 
 **Exist Criteria**
 
@@ -98,14 +99,54 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
           debug: true
   ```
 - Zowe should be started normally with job name `ZWESLSTC`,
-- All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-<hostname>.env`, where `<hostname>` should be the system name where you start Zowe.
+- All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env` and `<instance-dir>/.env/.instance-tivlp14a.env`.
   - all Zowe services should be started normally on default ports.
-- Only `<instance-dir>/.env/gateway/.instance-tivlp13.env` should have entry `APIML_DEBUG_MODE_ENABLED="true"`, but all other services should have `APIML_DEBUG_MODE_ENABLED="false"`.
-- Zowe job log should show correct instance environment variables. Only gateway service shows debug level logging.
+- Only `<instance-dir>/.env/gateway/.instance-tivlp13.env` should have entry `APIML_DEBUG_MODE_ENABLED="true"`, but all other services from both Zowe instances should have `APIML_DEBUG_MODE_ENABLED="false"`.
+- Zowe job log should show correct instance environment variables and regular level of logging. Only gateway service running on `TIVLP13` shows debug level logging.
 
-# Test Component Availability
+# B - Test Component Instance Registration
 
-## Test Case - 
+## Test Case B1 - expected quantity of services showing on registration
+
+**Steps**
+
+- Delete or rename `<instance-dir>/instance.env`,
+- Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
+- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13`,
+- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A`,
+- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14B`.
+
+**Exist Criteria**
+
+- Visit and login to https://tivlp13.svl.ibm.com:7553 or https://tivlp14.svl.ibm.com:17553.
+  - There should no warnings showing on the page.
+  - `Instances currently registered with Eureka` section should show as below:
+    * **`APICATALOG`**: 2 instances on `tivlp14.svl.ibm.com:apicatalog:17552`, `tivlp13.svl.ibm.com:apicatalog:7552`
+    * **CACHINGSERVICE**: 2 instances on `tivlp14.svl.ibm.com:cachingservice:17555`, `tivlp13.svl.ibm.com:cachingservice:7555`
+    * **DATASETS**: 2 instances on `STATIC-tivlp13.svl.ibm.com:datasets:8547`, `STATIC-tivlp14.svl.ibm.com:datasets:18547`
+    * **DISCOVERY**: 2 instances on `tivlp14.svl.ibm.com:discovery:17553`, `tivlp13.svl.ibm.com:discovery:7553`
+    * **EXPLORER-JES**: 2 instances on `STATIC-tivlp13.svl.ibm.com:explorer-jes:8546`, `STATIC-tivlp14.svl.ibm.com:explorer-jes:18546`
+    * **EXPLORER-MVS**: 2 instances on `STATIC-tivlp13.svl.ibm.com:explorer-mvs:8548`, `STATIC-tivlp14.svl.ibm.com:explorer-mvs:18548`
+    * **EXPLORER-USS**: 2 instances on `STATIC-tivlp13.svl.ibm.com:explorer-uss:8550`, `STATIC-tivlp14.svl.ibm.com:explorer-uss:18550`
+    * **GATEWAY**: 2 instances on `tivlp14.svl.ibm.com:gateway:7554`, `tivlp13.svl.ibm.com:gateway:7554`
+    * **IBMZOSMF**: 1 instance on `STATIC-zhaplex.svl.ibm.com:ibmzosmf:443`
+    * **JOBS**: 3 instances on `STATIC-tivlp14.svl.ibm.com:jobs:18545`, `STATIC-tivlp14.svl.ibm.com:jobs:8545`, `STATIC-tivlp13.svl.ibm.com:jobs:8545`
+    * **UNIXFILES**: 2 instances on `STATIC-tivlp14.svl.ibm.com:unixfiles:18547`, `STATIC-tivlp13.svl.ibm.com:unixfiles:8547`
+    * **ZLUX**: 2 instances on `tivlp14.svl.ibm.com:zlux:28544`, `tivlp13.svl.ibm.com:zlux:8544`
+    * **ZOSMF**: 1 instance on `STATIC-zhaplex.svl.ibm.com:zosmf:443`
+    * **ZSS**: 2 instances on `STATIC-tivlp13.svl.ibm.com:zss:8542`, `STATIC-tivlp14.svl.ibm.com:zss:28542`
+  - `DS Replicas` should show both `tivlp13.svl.ibm.com` and `tivlp14.svl.ibm.com`.
+  - `registered-replicas` and `available-replicas` should both show `https://tivlp13.svl.ibm.com:7553/eureka/` and `https://tivlp14.svl.ibm.com:17553/eureka/`.
+- Visit and login to https://tivlp13.svl.ibm.com:7554/gateway/services or https://tivlp14.svl.ibm.com:7554/gateway/services.
+  - We should see same amount of instances like above for each of the services.
+  - For each instance, `hostname` and `ipAddr` should be correct.
+
+# C - Test Component Availability
+
+## Test Case C1 - Component Restart
+
+
+## Test Case C2 - APIML Availability
 
 # Attachments
 
