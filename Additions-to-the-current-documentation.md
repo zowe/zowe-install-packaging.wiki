@@ -1,4 +1,4 @@
-- **System requirements - Zowe HA requirements (host):**
+- **System requirements - [Zowe HA requirements (host)](https://github.com/zowe/docs-site/pull/1681):**
 
 Zowe high availability requires a Sysplex environment that consists of the following:
 - One or more central processor complexes (CPCs) that can attach to a coupling facility
@@ -17,4 +17,4 @@ Zowe high availability requires a Sysplex environment that consists of the follo
   - **Note:** It is highly recommended that Node.js installed on a shared file system.
 
 - **Configuring z/OSMF HA**
-    - [How to configure z/OSMF HA for Zowe in Sysplex](https://github.com/zowe/zowe-install-packaging/wiki/Configure-zOSMF-HA-for-Zowe-in-Sysplex)
+    - [How to configure z/OSMF HA for Zowe in Sysplex](https://github.com/zowe/docs-site/pull/1681)
