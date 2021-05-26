@@ -1,6 +1,6 @@
 This documentation is manual test plan for deploying Zowe in Sysplex High Availability mode. To deploy Zowe in Sysplex, check documentation [here](https://github.com/zowe/zowe-install-packaging/wiki/Deploy-Zowe-in-Sysplex).
 
-# A - Test Configuration
+# A - Test Configuration and Starting Zowe
 
 ## Test Case A1 - zowe.yaml creation
 
@@ -104,9 +104,71 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Only `<instance-dir>/.env/gateway/.instance-tivlp13.env` should have entry `APIML_DEBUG_MODE_ENABLED="true"`, but all other services from both Zowe instances should have `APIML_DEBUG_MODE_ENABLED="false"`.
 - Zowe job log should show correct instance environment variables and regular level of logging. Only gateway service running on `TIVLP13` shows debug level logging.
 
-# B - Test Component Instance Registration
+# B - Test Zowe Launcher Enhancement
 
-## Test Case B1 - expected quantity of services showing on registration
+## Test Case B1 - Component Restart
+
+**Steps**
+
+- Follow all steps defined for [test case A4](#test-case-a4---customize-zoweyaml-adoption-with-zweslstc),
+- On `tivlp13`, use `SDSF.DA` panel, find `ZWE1EF` address space can cancel it. This is `Explorer Files API` process.
+
+**Exist Criteria**
+
+- We should see a new `ZWE1EF` address space started in few seconds.
+- We should see logs like this in `ZWESLSTC` job log:
+  ```
+  <ZWELNCH:67174462> ZWESVUSR INFO component files-api(65662) terminated, status = 0        
+  <ZWELNCH:67174462> ZWESVUSR INFO next attempt to restart component files-api in 1 seconds 
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0001I component files-api started                    
+  <ZWELS:16842878>  INFO (start-component.sh:95) starting component files-api ...           
+  ```
+
+## Test Case B2 - Regular Shutdown
+
+**Steps**
+
+- Follow all steps defined for [test case A4](#test-case-a4---customize-zoweyaml-adoption-with-zweslstc),
+- On `tivlp13`, stop Zowe with `P ZWESLSTC`.
+
+**Exist Criteria**
+
+- We should see a new `ZWE1EF` address space started in few seconds.
+- We should see logs like this in `ZWESLSTC` job log:
+  ```
+  <ZWELNCH:67174462> ZWESVUSR INFO termination command received
+  <ZWELNCH:67174462> ZWESVUSR INFO console listener stopped    
+  <ZWELNCH:67174462> ZWESVUSR INFO console thread stopped      
+  <ZWELNCH:67174462> ZWESVUSR INFO stopping components         
+  <ZWELNCH:67174462> ZWESVUSR INFO component gateway(83951810) terminated, status = 36608
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component gateway stopped                   
+  <ZWELNCH:67174462> ZWESVUSR INFO component discovery(33620024) terminated, status = 36608            
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component discovery stopped                               
+  <ZWELNCH:67174462> ZWESVUSR INFO component api-catalog(16842934) terminated, status = 36608          
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component api-catalog stopped                             
+  <ZWELNCH:67174462> ZWESVUSR INFO component caching-service(16842935) terminated, status = 36608      
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component caching-service stopped                         
+  <ZWELNCH:67174462> ZWESVUSR INFO component app-server(50397239) terminated, status = 36608           
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component app-server stopped                              
+  <ZWELNCH:67174462> ZWESVUSR INFO component zss(67174468) terminated, status = 36608                  
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component zss stopped                                     
+  <ZWELNCH:67174462> ZWESVUSR INFO component jobs-api(50397373) terminated, status = 36608             
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component jobs-api stopped                                
+  <ZWELNCH:67174462> ZWESVUSR INFO component files-api(16842878) terminated, status = 36608            
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component files-api stopped                               
+  <ZWELNCH:67174462> ZWESVUSR INFO component explorer-jes(16842864) terminated, status = 36608         
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component explorer-jes stopped                            
+  <ZWELNCH:67174462> ZWESVUSR INFO component explorer-mvs(65698) terminated, status = 36608            
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component explorer-mvs stopped                            
+  <ZWELNCH:67174462> ZWESVUSR INFO component explorer-uss(65708) terminated, status = 36608            
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0002I component explorer-uss stopped                            
+  <ZWELNCH:67174462> ZWESVUSR INFO components stopped                                                  
+  <ZWELNCH:67174462> ZWESVUSR INFO Zowe Launcher stopped                                               
+  ```
+
+# C - Test Component Instance Registration
+
+## Test Case C1 - expected quantity of services showing on registration
 
 **Steps**
 
@@ -141,27 +203,16 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
   - We should see same amount of instances like above for each of the services.
   - For each instance, `hostname` and `ipAddr` should be correct.
 
-# C - Test Component Availability
+# D - Test Component Availability
 
-## Test Case C1 - Component Restart
+## Test Case D1 - APIML Availability
 
 **Steps**
 
-- Follow all steps defined for [test case A4](#test-case-a4---customize-zoweyaml-adoption-with-zweslstc),
-- On `tivlp13`, use `SDSF.DA` panel, find `ZWE1EF` address space can cancel it. This is `Explorer Files API` process.
+- Follow all steps defined for [test case C1](#test-case-a4---customize-zoweyaml-adoption-with-zweslstc),
+- On `tivlp13`, stop Zowe with `P ZWESLSTC`.
 
 **Exist Criteria**
-
-- We should see a new `ZWE1EF` address space started in few seconds.
-- We should see logs like this in `ZWESLSTC` job log:
-  ```
-  <ZWELNCH:67174462> ZWESVUSR INFO component files-api(65662) terminated, status = 0        
-  <ZWELNCH:67174462> ZWESVUSR INFO next attempt to restart component files-api in 1 seconds 
-  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0001I component files-api started                    
-  <ZWELS:16842878>  INFO (start-component.sh:95) starting component files-api ...           
-  ```
-
-## Test Case C2 - APIML Availability
 
 # Attachments
 
