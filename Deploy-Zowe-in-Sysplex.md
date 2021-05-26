@@ -2,7 +2,7 @@ This documentation only covers differences comparing to normal Zowe installation
 
 ## Download test Zowe build
 
-Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tree/General/libs-snapshot-local%2Forg%2Fzowe%2F1.21.0-PR-2049) and install as usual.
+Download the most recent staging build from [1.22.0-STAGING](https://zowe.jfrog.io/ui/repos/tree/General/libs-snapshot-local%2Forg%2Fzowe%2F1.22.0-STAGING) and install as usual.
 
 **Expected result:** install the build and start Zowe as usual, the Zowe instance should pass all [sanity test](https://github.com/zowe/zowe-install-packaging/tree/users/jack/yaml-config/tests/sanity).
 
@@ -13,9 +13,9 @@ Download the most recent build from [PR-2049](https://zowe.jfrog.io/ui/repos/tre
 
 ## ~~Changes on `ZWESVSTC`~~ (this change has been temporarily removed from PR-2049)
 
-In [PR-2049](https://github.com/zowe/zowe-install-packaging/pull/2049), there is optional change on `ZWESVSTC` to allow it to start Zowe with different HA instance ID. If you already have `ZWESVSTC` in your problib, you will need to copy again from `SZWESAMP` and overwrite the existing version in proclib.
+~~In [PR-2049](https://github.com/zowe/zowe-install-packaging/pull/2049), there is optional change on `ZWESVSTC` to allow it to start Zowe with different HA instance ID. If you already have `ZWESVSTC` in your problib, you will need to copy again from `SZWESAMP` and overwrite the existing version in proclib.~~
 
-**Expected result,** you can use `zowe-start.sh [ha-instance-id]` to start a specific HA instance. `[ha-instance-id]` is optional and it will be default to `SYSNAME` system variable where your LPAR is located in Sysplex.
+~~**Expected result,** you can use `zowe-start.sh [ha-instance-id]` to start a specific HA instance. `[ha-instance-id]` is optional and it will be default to `SYSNAME` system variable where your LPAR is located in Sysplex.~~
 
 ## Customize component-level certificates
 
@@ -77,29 +77,29 @@ Owner: CN=Zowe Service - gateway, OU=API Mediation Layer, O=Zowe Sample, L=Pragu
 #   keystore:
 #     alias: gateway
 #   pem:
-#     key: /global/zowe/keystore121/localhost/localhost.keystore.gateway.key
-#     certificate: /global/zowe/keystore121/localhost/localhost.keystore.gateway.cer-ebcdic
+#     key: /global/zowe/keystore/localhost/localhost.keystore.gateway.key
+#     certificate: /global/zowe/keystore/localhost/localhost.keystore.gateway.cer-ebcdic
 # To configure certificate for app-server, you can add these entries to "components.app-server" of your YAML configuration:
 # certificate:
 #   keystore:
 #     alias: app-server
 #   pem:
-#     key: /global/zowe/keystore121/localhost/localhost.keystore.app-server.key
-#     certificate: /global/zowe/keystore121/localhost/localhost.keystore.app-server.cer-ebcdic
+#     key: /global/zowe/keystore/localhost/localhost.keystore.app-server.key
+#     certificate: /global/zowe/keystore/localhost/localhost.keystore.app-server.cer-ebcdic
 # To configure certificate for zss, you can add these entries to "components.zss" of your YAML configuration:
 # certificate:
 #   keystore:
 #     alias: zss
 #   pem:
-#     key: /global/zowe/keystore121/localhost/localhost.keystore.zss.key
-#     certificate: /global/zowe/keystore121/localhost/localhost.keystore.zss.cer-ebcdic
+#     key: /global/zowe/keystore/localhost/localhost.keystore.zss.key
+#     certificate: /global/zowe/keystore/localhost/localhost.keystore.zss.cer-ebcdic
 ```
 
 The component level `certificate` instruction will overwrite part of the values defined in `zowe.internalCertificate`.
 
 ## Configure Zowe instance
 
-You can run `zowe-configure-instance.sh` as usual to create Zowe instance directory. For example, `zowe-configure-instance.sh -c /global/zowe/instance121`. The Zowe instance directory must be put on a shared volume where all LPARs in the Sysplex can access. `/global/zowe/instance` is the suggested location.
+You can run `zowe-configure-instance.sh` as usual to create Zowe instance directory. For example, `zowe-configure-instance.sh -c /global/zowe/instance`. The Zowe instance directory must be put on a shared volume where all LPARs in the Sysplex can access. `/global/zowe/instance` is the suggested location.
 
 ~~**Expected result,** you will see these extra information introducing YAML configuration.~~ (This change has been temporarily removed from PR-2049)
 
@@ -112,22 +112,13 @@ Please check <instance-dir>/bin/example-zowe.yaml and see how you can customize 
 This YAML configuration format is mandatory to deploy Zowe in a Parallel Sysplex environment.
 ```
 
-Execute `<instance-dir>/bin/utils/convert-to-zowe-yaml.sh > <instance-dir>/zowe.yaml` to generate `zowe.yaml`.
+Execute `<instance-dir>/bin/utils/convert-to-zowe-yaml.sh <instance-dir>/zowe.yaml` to generate `zowe.yaml`.
 
 _**Note:**_ please be aware of the tagging of `zowe.yaml`. To allow Zowe to read the file properly, it must be `IBM-1047` encoding.
 
-Check the encoding with `ls -laT <instance-dir>`. If you see line like `t ISO8859-1   T=on  -rw-r--r--   1 ROOT     ZWEADMIN    3637 Apr  7 23:51 zowe.yaml`, that means the encoding is not correct, we need to convert it to `IBM-1047` encoding with these commands:
+Check the encoding with `ls -laT <instance-dir>`. `zowe.yaml` should be `untagged` and you should be able to view the content of the file without any issue.
 
-```
-cd <instance-dir>
-chtag -r zowe.yaml
-iconv -f ISO8859-1 -t IBM-1047 zowe.yaml > zowe.yaml.1047
-mv zowe.yaml.1047 zowe.yaml
-```
-
-Now if you run `ls -laT` again, it should show like `- untagged    T=off -rw-r--r--   1 ROOT     ZWEADMIN    3637 Apr  7 23:51 zowe.yaml`.
-
-Now you can delete your `<instance-dir>/instance.env` and start Zowe.
+Now you can delete/rename your `<instance-dir>/instance.env` and start Zowe.
 
 You can follow `<instance-dir>/bin/example-zowe.yaml` `haInstances` section to define your instances. Also check the example about how to customize component certificate. The original design of YAML config can be found here: https://drive.google.com/file/d/1Z0QSpQ2qc5tTBUQYAVAva7kyKXj4n9V7/view?usp=sharing.
 
@@ -144,12 +135,12 @@ launcher/install.sh ZWELNCH program copied to <dataset-prefix>.SZWEAUTH
 
 Follow these steps to enable launcher.
 
-### Copy ZWESLSTC to proclib
+### Copy `ZWESLSTC` to proclib
 
 You can find `ZWESLSTC` in `<dataset-prefix>.SZWESAMP`. Copy over to your proclib and make sure these values are correct:
 
-1. STEPLIB DSNAME should point to your `<dataset-prefix>.SZWEAUTH`. For example, `//STEPLIB  DD   DSNAME=IBMUSER.ZWE121.SZWEAUTH,DISP=SHR`.
-2. `INSTANCE_DIR=#instance_dir` should point to your instance directory. For example, `INSTANCE_DIR=/global/zowe/instance121`.
+1. STEPLIB DSNAME should point to your `<dataset-prefix>.SZWEAUTH`. For example, `//STEPLIB  DD   DSNAME=IBMUSER.ZWE122.SZWEAUTH,DISP=SHR`.
+2. `INSTANCE_DIR=#instance_dir` should point to your instance directory. For example, `INSTANCE_DIR=/global/zowe/instance`.
 
 You can also use utility script to copy proclib:
 
@@ -167,7 +158,7 @@ RDEFINE STARTED ZWESLSTC.* STDATA(USER(ZWESVUSR) GROUP(ZWEADMIN) TRUSTED(NO)) DA
 SETROPTS RACLIST(STARTED) REFRESH
 ```
 
-### Start Zowe with ZWESLSTC
+### Start Zowe with `ZWESLSTC`
 
 Run this command to start Zowe: `S ZWESLSTC,HAINST=<ha-instance-id>`. For example, `S ZWESLSTC,HAINST=TIVLP14A`.
 
