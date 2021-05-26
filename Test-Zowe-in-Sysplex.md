@@ -226,7 +226,24 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
     * All dynamic registered services like APICATALOG, CACHINGSERVICE, GATEWAY, DISCOVERY, APP-SERVER should show only 1 instance `UP`.
     * All static registered services should still show as 2 instances but 1 `UP` 1 `DOWN`.
 
-## Test Case D2 - LPAR Availability
+## Test Case D2 - Component Availability Recovery
+
+**Steps**
+
+- Follow all steps defined for [test case D1](#test-case-d1---component-availability),
+- On `tivlp13`, start Zowe again with `S ZWESLSTC,HAINST=TIVLP13`.
+
+**Exist Criteria**
+
+- Zowe should function as normal.
+  - https://zhaplex.svl.ibm.com:7554 should acting as normal
+  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should working as normal.
+  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should working as normal.
+  - https://tivlp14.svl.ibm.com:17553 should show correct amount of services.
+    * All dynamic registered services like APICATALOG, CACHINGSERVICE, GATEWAY, DISCOVERY, APP-SERVER should show only 2 instance `UP`.
+    * All static registered services should still show as 2 instances `UP`.
+
+## Test Case D3 - LPAR Availability
 
 **Steps**
 
@@ -242,6 +259,23 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
   - https://tivlp14.svl.ibm.com:17553 should show correct amount of services.
     * All dynamic registered services like APICATALOG, CACHINGSERVICE, GATEWAY, DISCOVERY, APP-SERVER should show only 1 instance `UP`.
     * All static registered services should still show as 2 instances but 1 `UP` 1 `DOWN`.
+
+## Test Case D4 - LPAR Recovery
+
+**Steps**
+
+- Follow all steps defined for [test case D3](#test-case-d3---lpar-availability),
+- Recover LPAR `tivlp13` and start Zowe again with `S ZWESLSTC,HAINST=TIVLP13`.
+
+**Exist Criteria**
+
+- Zowe should function as normal.
+  - https://zhaplex.svl.ibm.com:7554 should acting as normal
+  - API Catalog https://zhaplex.svl.ibm.com:7554/apicatalog/ui/v1 should working as normal.
+  - Desktop https://zhaplex.svl.ibm.com:7554/zlux/ui/v1 should working as normal.
+  - https://tivlp14.svl.ibm.com:17553 should show correct amount of services.
+    * All dynamic registered services like APICATALOG, CACHINGSERVICE, GATEWAY, DISCOVERY, APP-SERVER should show only 2 instance `UP`.
+    * All static registered services should still show as 2 instances `UP`.
 
 # Attachments
 
