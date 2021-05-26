@@ -281,7 +281,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 
 ## `zowe.yaml` version 1
 
-```
+```yaml
 zowe:
   runtimeDirectory: /global/zowe/runtime122
   jobPrefix: ZWE
