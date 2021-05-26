@@ -484,10 +484,10 @@ haInstances:
       api-catalog:
         enabled: false
       app-server:
-        enabled: false
+        enabled: true
         port: "28544"
       zss:
-        enabled: false
+        enabled: true
         port: "28542"
       jobs-api:
         enabled: true
