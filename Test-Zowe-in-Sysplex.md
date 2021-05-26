@@ -145,6 +145,21 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 
 ## Test Case C1 - Component Restart
 
+**Steps**
+
+- Follow all steps defined for [test case A4](#test-case-a4---customize-zoweyaml-adoption-with-zweslstc),
+- On `tivlp13`, use `SDSF.DA` panel, find `ZWE1EF` address space can cancel it. This is `Explorer Files API` process.
+
+**Exist Criteria**
+
+- We should see a new `ZWE1EF` address space started in few seconds.
+- We should see logs like this in `ZWESLSTC` job log:
+  ```
+  <ZWELNCH:67174462> ZWESVUSR INFO component files-api(65662) terminated, status = 0        
+  <ZWELNCH:67174462> ZWESVUSR INFO next attempt to restart component files-api in 1 seconds 
+  <ZWELNCH:67174462> ZWESVUSR INFO ZWEL0001I component files-api started                    
+  <ZWELS:16842878>  INFO (start-component.sh:95) starting component files-api ...           
+  ```
 
 ## Test Case C2 - APIML Availability
 
