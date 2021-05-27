@@ -14,7 +14,7 @@ Some chapters/parts of Zowe documentation probably require changes for Zowe high
     - We have already High-Availability as a key feature High-Availability: `API Mediation Layer is designed with high-availability of services and scalability in mind.` (Q) Do we need to add Caching Service as a key feature for HA or rephrase above High-Availability feature?
 
   - Components
-    - Add _Caching Service as a APIML service/component for HA_
+    - Add _Caching Service as a APIML service/component for HA_ (https://github.com/zowe/api-layer/tree/master/caching-service)
 
 - Zowe architecture:
   - Add _Zowe HA architecture when using Sysplex_
