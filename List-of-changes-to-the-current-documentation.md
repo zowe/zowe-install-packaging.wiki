@@ -38,6 +38,9 @@ Some chapters/parts of Zowe documentation probably require changes for Zowe high
       - instance.env
       - YAML file (zowe.yaml) , customize your instance with a YAML file
 
-- System requirements
+  - System requirements
   ~~- Add _Zowe HA requirements (host)_~~
 
+- Installing Zowe z/OS components
+  - z/OS Installation Roadmap
+    - If you want to use Zowe for high availability, instead follow this related page: Zowe HA Installation Roadmap (Technical Preview)
