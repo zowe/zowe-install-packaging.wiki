@@ -8,7 +8,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 
 - After normal installation, run command `<instance-dir>/bin/utils/convert-to-zowe-yaml.sh <instance-dir>/zowe.yaml`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - `<instance-dir>/zowe.yaml` should be `untagged` and should be able to read from `vi` or `cat` utilities.
 - `<instance-dir>/zowe.yaml` should contains all customized values defined in original `instance.env`
@@ -21,7 +21,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Delete or rename `<instance-dir>/instance.env`,
 - Start Zowe with `ZWESVSTC` on `tivlp13` by running `<instance-dir>/bin/zowe-start.sh`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should be started normally with job name `ZWE1SV`,
 - All values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env`.
@@ -35,7 +35,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
 - Start Zowe with `ZWESVSTC` on `tivlp13` by running `<instance-dir>/bin/zowe-start.sh`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should be started normally with job name `ZWE1SV`,
 - All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env`.
@@ -50,7 +50,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
 - Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should be started normally with job name `ZWESLSTC`,
 - All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env`.
@@ -65,7 +65,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
 - Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should be started normally with job name `ZWESLSTC` on `tivlp14`,
 - All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp14a.env`.
@@ -83,7 +83,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13`,
 - Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - `zowe.yaml` should look like:
   ```yaml
@@ -113,7 +113,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Follow all steps defined for [test case A4](#test-case-a4---customize-zoweyaml-adoption-with-zweslstc),
 - On `tivlp13`, use `SDSF.DA` panel, find `ZWE1EF` address space can cancel it. This is `Explorer Files API` process.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - We should see a new `ZWE1EF` address space started in few seconds.
 - We should see logs like this in `ZWESLSTC` job log:
@@ -131,7 +131,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Follow all steps defined for [test case A4](#test-case-a4---customize-zoweyaml-adoption-with-zweslstc),
 - On `tivlp13`, stop Zowe with `P ZWESLSTC`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - We should see a new `ZWE1EF` address space started in few seconds.
 - We should see logs like this in `ZWESLSTC` job log:
@@ -178,7 +178,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A`,
 - Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14B`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should function as normal.
   - https://zhaplex.svl.ibm.com:7554 should function as normal
@@ -216,7 +216,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Follow all steps defined for [test case C1](#test-case-c1---expected-quantity-of-services-showing-on-registration),
 - On `tivlp13`, stop Zowe with `P ZWESLSTC`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should function as normal since we have one instance for each of component left.
   - https://zhaplex.svl.ibm.com:7554 should function as normal
@@ -233,7 +233,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Follow all steps defined for [test case D1](#test-case-d1---component-availability),
 - On `tivlp13`, start Zowe again with `S ZWESLSTC,HAINST=TIVLP13`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should function as normal.
   - https://zhaplex.svl.ibm.com:7554 should function as normal
@@ -250,7 +250,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Follow all steps defined for [test case C1](#test-case-c1---expected-quantity-of-services-showing-on-registration),
 - Shutdown `tivlp13` LPAR.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should function as normal since we have one instance for each of component left.
   - https://zhaplex.svl.ibm.com:7554 should function as normal
@@ -267,7 +267,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Follow all steps defined for [test case D3](#test-case-d3---lpar-availability),
 - Recover LPAR `tivlp13` and start Zowe again with `S ZWESLSTC,HAINST=TIVLP13`.
 
-**Exist Criteria**
+**Exit Criteria**
 
 - Zowe should function as normal.
   - https://zhaplex.svl.ibm.com:7554 should function as normal
