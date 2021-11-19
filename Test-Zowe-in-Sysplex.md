@@ -48,11 +48,11 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 
 - Delete or rename `<instance-dir>/instance.env`,
 - Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
-- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13`.
+- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13,JOBNAME=ZWESL13`.
 
 **Exit Criteria**
 
-- Zowe should be started normally with job name `ZWESLSTC`,
+- Zowe should be started normally with job name `ZWESL13`,
 - All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env`.
   - all Zowe services should be started normally on default ports.
 - Zowe job log should show correct instance environment variables.
@@ -63,11 +63,11 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 
 - Delete or rename `<instance-dir>/instance.env`,
 - Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
-- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A`.
+- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A,JOBNAME=ZWESL14A`.
 
 **Exit Criteria**
 
-- Zowe should be started normally with job name `ZWESLSTC` on `tivlp14`,
+- Zowe should be started normally with job name `ZWESL14A` on `tivlp14`,
 - All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp14a.env`.
   - `CATALOG_PORT` should have value of `17552`.
   - `ZWE_LAUNCH_COMPONENTS` shouldn't have `app-server` and `zss` in it.
@@ -80,8 +80,8 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Delete or rename `<instance-dir>/instance.env`,
 - Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
 - Modify `<instance-dir>/zowe.yaml` and add `haInstances.tivlp13.components.gateway.debug` entry with value `true`,
-- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13`,
-- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A`.
+- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13,JOBNAME=ZWESL13`,
+- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A,JOBNAME=ZWESL14A`.
 
 **Exit Criteria**
 
@@ -98,7 +98,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
         gateway:
           debug: true
   ```
-- Zowe should be started normally with job name `ZWESLSTC`,
+- Zowe should be started normally with job name `ZWESL13` and `ZWESL14A`,
 - All customized values defined in `<instance-dir>/zowe.yaml` should be converted back to `<instance-dir>/.env/.instance-tivlp13.env` and `<instance-dir>/.env/.instance-tivlp14a.env`.
   - all Zowe services should be started normally on default ports.
 - Only `<instance-dir>/.env/gateway/.instance-tivlp13.env` should have entry `APIML_DEBUG_MODE_ENABLED="true"`, but all other services from both Zowe instances should have `APIML_DEBUG_MODE_ENABLED="false"`.
@@ -174,9 +174,9 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 
 - Delete or rename `<instance-dir>/instance.env`,
 - Put attachment `zowe.yaml version 1` as `<instance-dir>/zowe.yaml`,
-- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13`,
-- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A`,
-- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14B`.
+- Start Zowe on `tivlp13` with `S ZWESLSTC,HAINST=TIVLP13,JOBNAME=ZWESL13`,
+- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14A,JOBNAME=ZWESL14A`,
+- Start Zowe on `tivlp14` with `S ZWESLSTC,HAINST=TIVLP14B,JOBNAME=ZWESL14B`.
 
 **Exit Criteria**
 
@@ -187,7 +187,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 - Visit and login to https://tivlp13.svl.ibm.com:7553 or https://tivlp14.svl.ibm.com:17553.
   - There should no warnings showing on the page.
   - `Instances currently registered with Eureka` section should show as below:
-    * **`APICATALOG`**: 2 instances on `tivlp14.svl.ibm.com:apicatalog:17552`, `tivlp13.svl.ibm.com:apicatalog:7552`
+    * **APICATALOG**: 2 instances on `tivlp14.svl.ibm.com:apicatalog:17552`, `tivlp13.svl.ibm.com:apicatalog:7552`
     * **CACHINGSERVICE**: 2 instances on `tivlp14.svl.ibm.com:cachingservice:17555`, `tivlp13.svl.ibm.com:cachingservice:7555`
     * **DATASETS**: 2 instances on `STATIC-tivlp13.svl.ibm.com:datasets:8547`, `STATIC-tivlp14.svl.ibm.com:datasets:18547`
     * **DISCOVERY**: 2 instances on `tivlp14.svl.ibm.com:discovery:17553`, `tivlp13.svl.ibm.com:discovery:7553`
@@ -231,7 +231,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Steps**
 
 - Follow all steps defined for [test case D1](#test-case-d1---component-availability),
-- On `tivlp13`, start Zowe again with `S ZWESLSTC,HAINST=TIVLP13`.
+- On `tivlp13`, start Zowe again with `S ZWESLSTC,HAINST=TIVLP13,JOBNAME=ZWESL13`.
 
 **Exit Criteria**
 
@@ -265,7 +265,7 @@ This documentation is manual test plan for deploying Zowe in Sysplex High Availa
 **Steps**
 
 - Follow all steps defined for [test case D3](#test-case-d3---lpar-availability),
-- Recover LPAR `tivlp13` and start Zowe again with `S ZWESLSTC,HAINST=TIVLP13`.
+- Recover LPAR `tivlp13` and start Zowe again with `S ZWESLSTC,HAINST=TIVLP13,JOBNAME=ZWESL13`.
 
 **Exit Criteria**
 
