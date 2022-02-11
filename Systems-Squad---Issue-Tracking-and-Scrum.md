@@ -10,13 +10,13 @@ Please check schedule from [OMP zowe-dev Calendar](https://lists.openmainframepr
 
 ### Meeting agenda
 
-Please be aware that the scrum meeting may already have agenda. Usually the agenda is mostly aligned and prioritized to current development progress.
+Please be aware that the scrum meeting may already have agenda. Usually the agenda is mostly aligned and prioritized to current PI deliverables.
 
-Scrum meeting host should share the agenda at the beginning of the meeting and should call out if others have topics to discuss.
+Scrum meeting host should share the agenda at the beginning of the meeting and should call out if others have (ad-hoc) topics to discuss.
 
 ### Agenda priority
 
-To better use the 1 hour meeting, agenda topics will be managed in such way:
+To better use of the 1 hour meeting, priority of agenda topics will be managed in such way:
 
 - Topics may have big impacts:
   * before LTS, topics which may introduce or potentially introduce breaking changes,
