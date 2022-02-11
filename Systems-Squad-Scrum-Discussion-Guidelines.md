@@ -1,20 +1,20 @@
 In order to establish successful, efficient discussion on technical questions and issues, please check below guidelines.
 
-# Issue tracking
+## Issue tracking
 
 [Github Issues](https://github.com/zowe/zowe-install-packaging/issues) page of zowe/zowe-install-packaging repository is the primary place to raise up questions and issues.
 
-# System Squad Scrum Meeting
+## System Squad Scrum Meeting
 
 Please check schedule from [OMP zowe-dev Calendar](https://lists.openmainframeproject.org/g/zowe-dev/calendar) page. Currently the meeting is scheduled at every Thursday 11am ET (America/New_York time zone).
 
-## Meeting agenda
+### Meeting agenda
 
 Please be aware that the scrum meeting may already have agenda. Usually the agenda is mostly aligned and prioritized to current development progress.
 
 Scrum meeting host should share the agenda at the beginning of the meeting and should call out if others have topics to discuss.
 
-## Agenda priority
+### Agenda priority
 
 To better use the 1 hour meeting, agenda topics will be managed in such way:
 
@@ -30,7 +30,7 @@ To better use the 1 hour meeting, agenda topics will be managed in such way:
 
 Please be patient if your topic cannot be scheduled to be discussed. We will try out best.
 
-## Adding topics to agenda
+### Adding topics to agenda
 
 Really simple topics can be raised during the meeting. These topics should not be expected to cost over 5 minute in general. Otherwise a github issue is suggested to track the discussion.
 
@@ -38,7 +38,7 @@ Relatively complicated topics, a github issue with brief description is required
 
 Topics may introducing complicated code changes, significant user experience changes, should be prepared with detail documented presentation to describe the purpose, impact to user experience, impact to code base, impact to extenders. These topics should be expected to be discussed in several meetings to give people enough time to understand the suggestion, share thoughts, raise concerns and questions.
 
-## Join the discussion
+### Join the discussion
 
 - We will try our best to cover all questions, but please be patient if your topic can not be scheduled.
 - Necessary investigation and research homeworks are recommended. This helps us to stand on same page on discussion.
