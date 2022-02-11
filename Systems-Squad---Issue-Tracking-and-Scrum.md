@@ -6,7 +6,7 @@ To establish a successful, efficient discussion on technical questions and issue
 
 ## Scrum Meeting
 
-Please check schedule from [OMP zowe-dev Calendar](https://lists.openmainframeproject.org/g/zowe-dev/calendar) page. Currently, the meeting is scheduled every Thursday 11 am ET (America/New_York time zone).
+Please check schedule from [OMP zowe-dev Calendar](https://lists.openmainframeproject.org/g/zowe-dev/calendar) page. Currently, the meeting is scheduled on every Thursday 11 am ET (America/New_York time zone).
 
 ### Meeting agenda
 
