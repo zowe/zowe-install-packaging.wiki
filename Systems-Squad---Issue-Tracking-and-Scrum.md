@@ -36,7 +36,7 @@ Really simple topics can be raised during the meeting. These ad-hoc topics shoul
 
 Relatively complicated topics, a github issue with brief description is required.
 
-Topics may introducing complicated code changes, significant user experience changes, should be prepared with detail documented presentation to describe the purpose, impact to user experience, impact to code base, impact to extenders. These topics should be expected to be discussed in several meetings to give people enough time to understand the suggestion, share thoughts, raise concerns and questions.
+Topics may introducing complicated code changes, significant user experience changes, should be prepared with detail documented presentation to describe the purpose, impact to user experience, impact to code base, impact to extenders. These topics should be expected to be discussed in several meetings to give people enough time to understand the suggestion, share thoughts, raise concerns and questions. An epic is suggested to break down the work into phases.
 
 ### Join the discussion
 
