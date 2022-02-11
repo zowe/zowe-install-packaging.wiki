@@ -4,7 +4,7 @@
 
 ## Zowe Builds
 
-### Skeleton
+### Bill of Materials
 
 - [Manifest file introduction](https://github.com/zowe/zowe-install-packaging/blob/master/README.md#manifest-file)
 
