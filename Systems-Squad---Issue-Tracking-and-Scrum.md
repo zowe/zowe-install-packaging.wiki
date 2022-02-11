@@ -22,7 +22,7 @@ To better use of the 1 hour meeting, priority of agenda topics will be managed i
   * before LTS, topics which may introduce or potentially introduce breaking changes,
   * align to major deliverable planned in current PI,
   * critical failures, blocking issues either identified by Zowe teams or customers.
-- Topics raised by Europe timezone, since it's late for Europe colleagues.
+- Topics raised by colleagues from Europe or Asia timezone, since the meeting is very late for them.
 - Non-blocking failures.
 - Nice-to-have improvement ideas.
 - OK-to-have improvement ideas.
