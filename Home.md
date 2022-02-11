@@ -1,3 +1,7 @@
-# System Squad Scrum Meeting
+## About zowe-install-packaging repository
 
-- [Guidelines](https://github.com/zowe/zowe-install-packaging/wiki/Systems-Squad-Scrum-Discussion-Guidelines)
+[Introduction](https://github.com/zowe/zowe-install-packaging/blob/master/README.md)
+
+## System Squad Scrum
+
+- [Meeting Guidelines](https://github.com/zowe/zowe-install-packaging/wiki/Systems-Squad-Scrum-Discussion-Guidelines)
