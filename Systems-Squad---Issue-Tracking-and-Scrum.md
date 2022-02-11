@@ -42,4 +42,5 @@ Topics may introducing complicated code changes, significant user experience cha
 
 - We will try our best to cover all questions, but please be patient if your topic can not be scheduled.
 - Necessary investigation and research homeworks are recommended. This helps us to stand on same page on discussion.
-- Please remain civil.
+- Focus on the topic itself, avoid making unnecessary comment not related to the topic.
+- Remain civil.
