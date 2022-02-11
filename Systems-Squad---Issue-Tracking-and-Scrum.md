@@ -39,9 +39,9 @@ Topics that may introduce complicated code changes, significant user experience 
 ### Join the discussion
 
 - We will try our best to cover all topics, but please be patient if your topic can not be scheduled in the running meeting.
-- On-paper documentation or presentation is strongly recommended, it's required for complicated topics.
+- On-paper documentation or presentation is strongly recommended to track discussion. It's required for complicated topics.
 - Necessary investigation and research homework related to your topics are recommended. This helps us to stand on the same page during discussion.
-- Be prepared your idea(s) could be challenged.
-- Keep open-minded on a new idea(s) from other people.
+- Be prepared that your idea(s) could be challenged.
+- Keep open-minded on new idea(s) from other people.
 - Focus on the topic itself, avoid making unnecessary comments not related to the topic.
-- Follow the code of conduct and remain in civil conversation.
+- Follow the code of conduct and remain civil conversation.
