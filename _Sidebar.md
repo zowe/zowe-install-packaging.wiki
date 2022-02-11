@@ -1,6 +1,6 @@
 ## System Squad
 
-- [Scrum Meeting](https://github.com/zowe/zowe-install-packaging/wiki/Systems-Squad-Scrum-Discussion-Guidelines)
+- [Issue Tracking and Scrum Meeting](https://github.com/zowe/zowe-install-packaging/wiki/Systems-Squad---Issue-Tracking-and-Scrum)
 
 ## Zowe Builds
 
