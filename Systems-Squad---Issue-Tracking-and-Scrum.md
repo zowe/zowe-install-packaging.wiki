@@ -32,7 +32,7 @@ Please be patient if your topic cannot be scheduled to be discussed. We will try
 
 ### Adding topics to agenda
 
-Really simple topics can be raised during the meeting. These topics should not be expected to cost over 5 minute in general. Otherwise a github issue is suggested to track the discussion.
+Really simple topics can be raised during the meeting. These ad-hoc topics should not be expected to cost over 5 minutes in general. Otherwise a github issue is suggested to track the discussion.
 
 Relatively complicated topics, a github issue with brief description is required.
 
