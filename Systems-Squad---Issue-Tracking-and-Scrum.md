@@ -28,8 +28,6 @@ To better use of the one hour meeting, priority of agenda topics will be managed
 - OK-to-have improvement ideas.
 - After LTS, topics which introduce or potentially introduce breaking changes have lowest priority since it means they can only be introduced in next LTS.
 
-Please be patient if your topic cannot be scheduled to be discussed. We will try out best.
-
 ### Adding topics to agenda
 
 Really simple topics can be raised during the meeting. These ad-hoc topics should not be expected to cost over 5 minutes in general. Otherwise a github issue is suggested to track the discussion.
@@ -40,7 +38,7 @@ Topics may introduce complicated code changes, significant user experience chang
 
 ### Join the discussion
 
-- We will try our best to cover all questions, but please be patient if your topic can not be scheduled.
+- We will try our best to cover all topics, but please be patient if your topic can not be scheduled in the running meeting.
 - Necessary investigation and research homeworks are recommended. This helps us to stand on same page on discussion.
 - Be prepared your idea(s) could be challenged.
 - We treat everyone and topics equally, but topics could be prioritized differently. Reference of personal background experience is not welcome.
