@@ -10,7 +10,7 @@ Please check schedule from [OMP zowe-dev Calendar](https://lists.openmainframepr
 
 ### Meeting agenda
 
-The meeting agenda is tracked by Github label "[architecture discussion](https://github.com/zowe/zowe-install-packaging/labels/architecture%20discussion)" along with priority labels.
+The meeting agenda is tracked by Github label "[scrum discussion](https://github.com/zowe/zowe-install-packaging/labels/scrum%20discussion)" along with priority labels.
 
 The scrum meeting host should share the agenda at the beginning of the meeting and should call out if others have (ad-hoc) topics want to discuss.
 
