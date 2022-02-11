@@ -16,17 +16,17 @@ Scrum meeting host should share the agenda at the beginning of the meeting and s
 
 ### Agenda priority
 
-To better use of the 1 hour meeting, priority of agenda topics will be managed in such way:
+To better use of the one hour meeting, priority of agenda topics will be managed in such way:
 
-- Topics may have big impacts:
-  * before LTS, topics which may introduce or potentially introduce breaking changes,
+- Topics may have big impacts, especially in current PI:
+  * before LTS, topics which introduce or potentially introduce breaking changes,
   * align to major deliverable planned in current PI,
-  * critical failures, blocking issues either identified by Zowe teams or customers.
+  * blocking failures, critical security vulnerabilities either identified by Zowe community or users.
 - Topics raised by colleagues from Europe or Asia timezone, since the meeting is very late for them.
 - Non-blocking failures.
-- Nice-to-have improvement ideas.
+- Good-to-have improvement ideas.
 - OK-to-have improvement ideas.
-- After LTS, topics which may introduce or potentially introduce breaking changes have lower priority since it means can only be introduced in next LTS.
+- After LTS, topics which introduce or potentially introduce breaking changes have lowest priority since it means they can only be introduced in next LTS.
 
 Please be patient if your topic cannot be scheduled to be discussed. We will try out best.
 
