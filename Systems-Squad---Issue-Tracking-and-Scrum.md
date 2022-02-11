@@ -39,7 +39,7 @@ Topics may introduce complicated code changes, significant user experience chang
 ### Join the discussion
 
 - We will try our best to cover all topics, but please be patient if your topic can not be scheduled in the running meeting.
-- Necessary investigation and research homeworks are recommended. This helps us to stand on same page on discussion.
+- Necessary investigation and research homeworks are recommended. This helps us to stand on same page during discussion.
 - Be prepared your idea(s) could be challenged.
 - We treat everyone and topics equally, but topics could be prioritized differently. Reference of personal background experience is not welcome.
 - Focus on the topic itself, avoid making unnecessary comment not related to the topic.
