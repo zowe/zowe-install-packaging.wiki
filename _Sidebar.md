@@ -1,6 +1,6 @@
-## System Squad Scrum
+## System Squad
 
-- [Guideline](https://github.com/zowe/zowe-install-packaging/wiki/Systems-Squad-Scrum-Discussion-Guidelines)
+- [Scrum Meeting](https://github.com/zowe/zowe-install-packaging/wiki/Systems-Squad-Scrum-Discussion-Guidelines)
 
 ## Zowe Builds
 
@@ -42,6 +42,7 @@
 
 ## CI/CD and Automation
 
+- [Running Zowe Build and Test Pipelines using GitHub Actions](https://youtu.be/Lhd2YA3_7kk)
 - [Define installation tests](https://github.com/zowe/zowe-install-packaging/blob/master/tests/installation/README.md)
 - [Ansible Playbooks](https://github.com/zowe/zowe-install-packaging/blob/master/playbooks/README.md)
 - [Define sanity tests](https://github.com/zowe/zowe-install-packaging/blob/master/tests/sanity/README.md)
