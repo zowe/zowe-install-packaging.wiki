@@ -43,6 +43,6 @@ Topics may introducing complicated code changes, significant user experience cha
 - We will try our best to cover all questions, but please be patient if your topic can not be scheduled.
 - Necessary investigation and research homeworks are recommended. This helps us to stand on same page on discussion.
 - Be prepared your idea(s) could be challenged.
-- We treat everyone and topic equally, but topics could be prioritized differently. Reference of personal background experience is not welcome.
+- We treat everyone and topics equally, but topics could be prioritized differently. Reference of personal background experience is not welcome.
 - Focus on the topic itself, avoid making unnecessary comment not related to the topic.
 - Remain civil. Personal attack could result to be either muted or expelled from the meeting.
