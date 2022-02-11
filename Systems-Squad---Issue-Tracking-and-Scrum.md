@@ -4,7 +4,7 @@ In order to establish successful, efficient discussion on technical questions an
 
 [Github Issues](https://github.com/zowe/zowe-install-packaging/issues) page of zowe/zowe-install-packaging repository is the primary place to raise up questions and issues.
 
-## System Squad Scrum Meeting
+## Scrum Meeting
 
 Please check schedule from [OMP zowe-dev Calendar](https://lists.openmainframeproject.org/g/zowe-dev/calendar) page. Currently the meeting is scheduled at every Thursday 11am ET (America/New_York time zone).
 
