@@ -1,17 +1,28 @@
-### System Squad Scrum ###
+## System Squad Scrum
 
 - [Guideline](https://github.com/zowe/zowe-install-packaging/wiki/Systems-Squad-Scrum-Discussion-Guidelines)
+
+## Zowe Builds
+
+### Skeleton
+
+- [Manifest file introduction](https://github.com/zowe/zowe-install-packaging/blob/master/README.md#manifest-file)
+
+### SMPE
+
+- [SMPE build introduction](https://github.com/zowe/zowe-install-packaging/blob/master/smpe/bld/_README.txt)
+- [SMPE service files introduction](https://github.com/zowe/zowe-install-packaging/blob/master/smpe/bld/service/_README.txt)
+
+### PSWI
+
+- [PSWI technical preview](https://github.com/zowe/zowe-install-packaging/blob/master/zowe_pswi_tech_prev.md)
+
+## Major Features
 
 ### v2
 
 - [Install Zowe server component v2.0](https://github.com/zowe/zowe-install-packaging/blob/v2.x/staging/ZOWE.md)
 - [Create new v2 `zwe` command](https://github.com/zowe/zowe-install-packaging/blob/v2.x/staging/bin/README.md)
-
-### CI/CD and Automation
-
-- [Define installation tests](https://github.com/zowe/zowe-install-packaging/blob/master/tests/installation/README.md)
-- [Ansible Playbooks](https://github.com/zowe/zowe-install-packaging/blob/master/playbooks/README.md)
-- [Define sanity tests](https://github.com/zowe/zowe-install-packaging/blob/master/tests/sanity/README.md)
 
 ### High available and Sysplex
 
@@ -28,3 +39,9 @@
 
 - [Conformance Criteria (draft)](https://github.com/zowe/zowe-install-packaging/blob/master/containers/conformance.md)
 - [Deploy Zowe to Kubernetes](https://github.com/zowe/zowe-install-packaging/blob/master/containers/kubernetes/README.md)
+
+## CI/CD and Automation
+
+- [Define installation tests](https://github.com/zowe/zowe-install-packaging/blob/master/tests/installation/README.md)
+- [Ansible Playbooks](https://github.com/zowe/zowe-install-packaging/blob/master/playbooks/README.md)
+- [Define sanity tests](https://github.com/zowe/zowe-install-packaging/blob/master/tests/sanity/README.md)
