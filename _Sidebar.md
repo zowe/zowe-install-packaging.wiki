@@ -42,7 +42,8 @@
 
 ## CI/CD and Automation
 
-- [Running Zowe Build and Test Pipelines using GitHub Actions](https://youtu.be/Lhd2YA3_7kk)
+- [Youtube - Running Zowe Build and Test Pipelines using GitHub Actions](https://youtu.be/Lhd2YA3_7kk)
+- [Zowe Build and Test](https://github.com/zowe/zowe-install-packaging/blob/master/.github/workflows/cicd-test-readme.md)
 - [Define installation tests](https://github.com/zowe/zowe-install-packaging/blob/master/tests/installation/README.md)
 - [Ansible Playbooks](https://github.com/zowe/zowe-install-packaging/blob/master/playbooks/README.md)
 - [Define sanity tests](https://github.com/zowe/zowe-install-packaging/blob/master/tests/sanity/README.md)
