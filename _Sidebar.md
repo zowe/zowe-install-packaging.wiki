@@ -1,5 +1,5 @@
-### Cupids PI ###
-- [Cupids PI](https://github.com/zowe/zowe-install-packaging/wiki/Cupids-PI-Planning)
+### System Squad Scrum ###
+- [Guideline](https://github.com/zowe/zowe-install-packaging/wiki/Systems-Squad-Scrum-Discussion-Guidelines)
 
 
 ### Install Work
