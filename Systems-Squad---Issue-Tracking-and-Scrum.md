@@ -45,3 +45,7 @@ Topics that may introduce complicated code changes, significant user experience 
 - Keep open-minded on new idea(s) from other people.
 - Focus on the topic itself, avoid making unnecessary comments not related to the topic.
 - Follow the code of conduct and remain civil conversation.
+- If a topic of yours is being discussed and a debate begins, please be aware of the time as there may be others on the agenda lower down who are waiting for your topic to end.  
+- When a topic is being discussed please do not interrupt and also when talking please leave time for others to be given a chance to speak and be willing to take topics off-line for further discussions in issues tracking or specific meetings.  A good practice is to put yourself on mute when you are finished and to take yourself off mute to "raise your hand" so that the meeting chair can call you in to put forward your viewpoint.
+- The most important thing is to be civil.  When an idea is being challenged do not challenge the individual who came up with the idea, and when your idea is being questioned please listen to other viewpoints and be respectful of everyone's opinion and viewpoint.  
+
