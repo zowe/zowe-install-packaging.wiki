@@ -14,7 +14,7 @@ The meeting agenda is tracked by Github label "[scrum discussion](https://github
 
 The scrum meeting host should share the agenda at the beginning of the meeting and should call out if others have (ad-hoc) topics want to discuss.
 
-Ad-hoc meetings could be suggested based on topics on hands and publish to Slack channels to community to be aware of.
+Ad-hoc meetings could be suggested and should be published to Slack channels for community awareness.
 
 ### Agenda priority
 
